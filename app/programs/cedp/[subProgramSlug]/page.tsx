@@ -207,7 +207,6 @@ export default async function SubProgramPage({ params }: { params: Promise<{ sub
                 kicker: a.status.charAt(0).toUpperCase() + a.status.slice(1),
                 media: true,
               }))}
-              surface
             />
           ) : (
             <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

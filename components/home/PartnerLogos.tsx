@@ -42,7 +42,7 @@ export function PartnerLogos({
         </div>
 
         {/* Auto-scrolling logo loop */}
-        <div className="mt-12 overflow-hidden">
+        <div className="partner-scroll-wrap mt-12 overflow-hidden">
           <style
             dangerouslySetInnerHTML={{
               __html: `
@@ -64,6 +64,16 @@ export function PartnerLogos({
                 @keyframes scroll-left {
                   0% { transform: translateX(0); }
                   100% { transform: translateX(-50%); }
+                }
+                /* Touch devices: stop the marquee and let the strip be swiped */
+                @media (hover: none) {
+                  .partner-scroll {
+                    animation: none;
+                  }
+                  .partner-scroll-wrap {
+                    overflow-x: auto;
+                    -webkit-overflow-scrolling: touch;
+                  }
                 }
               `,
             }}

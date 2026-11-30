@@ -63,20 +63,22 @@ export default async function FeesPage() {
       </section>
 
       {/* Inclusions & exclusions — side by side */}
-      <section className="container-page grid gap-12 pb-8 md:grid-cols-2">
-        <div>
-          <h2 className="text-[clamp(1.5rem,2.5vw,2rem)]">What's included</h2>
-          <p className="mt-4 text-[var(--ink-soft)]">
-            Your fee covers everything you need to participate safely and meaningfully — from arrival to departure.
-          </p>
-          <div className="mt-6"><CheckList items={included} tone="accent" /></div>
-        </div>
-        <div>
-          <h2 className="text-[clamp(1.5rem,2.5vw,2rem)]">Budget separately</h2>
-          <p className="mt-4 text-[var(--ink-soft)]">
-            These are outside FOSCOD's program scope but you'll receive guidance on arranging them.
-          </p>
-          <div className="mt-6"><CheckList items={excluded} tone="muted" /></div>
+      <section className="bg-[var(--surface-2)] py-12 md:py-16">
+        <div className="container-page grid gap-12 md:grid-cols-2">
+          <div>
+            <h2 className="text-[clamp(1.5rem,2.5vw,2rem)]">What's included</h2>
+            <p className="mt-4 text-[var(--ink-soft)]">
+              Your fee covers everything you need to participate safely and meaningfully — from arrival to departure.
+            </p>
+            <div className="mt-6"><CheckList items={included} tone="accent" /></div>
+          </div>
+          <div>
+            <h2 className="text-[clamp(1.5rem,2.5vw,2rem)]">Budget separately</h2>
+            <p className="mt-4 text-[var(--ink-soft)]">
+              These are outside FOSCOD's program scope but you'll receive guidance on arranging them.
+            </p>
+            <div className="mt-6"><CheckList items={excluded} tone="muted" /></div>
+          </div>
         </div>
       </section>
 
@@ -88,15 +90,17 @@ export default async function FeesPage() {
         <div className="mt-8 max-w-3xl"><FAQ items={faqs} /></div>
       </section>
 
-      <CTABand
-        title="Questions about fees?"
-        actions={[
-          { href: "/contact", label: "Ask a fees question" },
-          { href: "/programs/refund-policy", label: "Refund policy", variant: "ghost" },
-          { href: "/impact/stories", label: "See fee examples", variant: "secondary" },
-        ]}
-        tightBottom
-      />
+      <section className="bg-[var(--surface-2)]">
+        <CTABand
+          title="Questions about fees?"
+          actions={[
+            { href: "/contact", label: "Ask a fees question" },
+            { href: "/programs/refund-policy", label: "Refund policy", variant: "ghost" },
+            { href: "/impact/stories", label: "See fee examples", variant: "secondary" },
+          ]}
+          tightBottom
+        />
+      </section>
     </>
   );
 }

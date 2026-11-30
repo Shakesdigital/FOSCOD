@@ -26,11 +26,25 @@ export function HeroSlider({
   const [paused, setPaused] = useState(false);
   const count = slides.length;
   const regionRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef<number | null>(null);
 
   const go = useCallback(
     (next: number) => setIndex((i) => (next + count) % count),
     [count]
   );
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLElement>) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+  const handleTouchEnd = (e: React.TouchEvent<HTMLElement>) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX;
+    const delta = endX === undefined ? 0 : touchStartX.current - endX;
+    touchStartX.current = null;
+    if (Math.abs(delta) < 45 || count <= 1) return;
+    if (delta > 0) go(index + 1);
+    else go(index - 1);
+  };
 
   // Autoplay — disabled for a single slide or reduced-motion preference.
   useEffect(() => {
@@ -53,6 +67,8 @@ export function HeroSlider({
       aria-label="Featured highlights"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
       onKeyDown={(e) => {

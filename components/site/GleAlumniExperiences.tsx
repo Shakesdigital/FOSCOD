@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { TestimonialCard } from "@/components/site/TestimonialCard";
 import { VideoPlayer } from "@/components/site/VideoPlayer";
@@ -31,7 +31,21 @@ export function GleAlumniExperiences({
 }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
   const count = items.length;
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX;
+    const delta = endX === undefined ? 0 : touchStartX.current - endX;
+    touchStartX.current = null;
+    if (Math.abs(delta) < 45 || count <= 1) return;
+    if (delta > 0) setIndex((i) => (i + 1) % count);
+    else setIndex((i) => (i - 1 + count) % count);
+  };
 
   useEffect(() => {
     if (count <= 1 || paused) return;
@@ -48,7 +62,7 @@ export function GleAlumniExperiences({
   if (!count) return null;
 
   return (
-    <section className="bg-[var(--water-50)] py-10 md:py-14" aria-label="Alumni experiences">
+    <section className="bg-[var(--surface-2)] py-10 md:py-14" aria-label="Alumni experiences">
       <div className="container-page">
         <div className="mx-auto max-w-2xl text-center">
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
@@ -81,6 +95,8 @@ export function GleAlumniExperiences({
               role="region"
               aria-roledescription="carousel"
               aria-label="Alumni testimonial carousel"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
             >
               {items.map((item, i) => (
                 <div

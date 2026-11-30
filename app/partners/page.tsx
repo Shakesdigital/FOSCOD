@@ -53,7 +53,7 @@ export default async function PartnersPage() {
     <>
       <HeroSlider slides={heroSlides} />
 
-      <section id="partnership-inquiry" className="container-page scroll-mt-28 py-12 md:py-16">
+      <section className="container-page py-12 md:py-16">
         <div className="mx-auto max-w-2xl text-center">
           <Eyebrow>Choose your partnership path</Eyebrow>
           <h2 className="mt-4 text-[clamp(1.7rem,3vw,2.3rem)]">Different partners bring different value—and need different answers</h2>
@@ -88,7 +88,7 @@ export default async function PartnersPage() {
         </div>
       </section>
 
-      <section className="bg-[var(--surface-2)] py-16 md:py-20">
+      <section className="py-16 md:py-20">
         <div className="container-page">
           <div className="mx-auto max-w-2xl text-center">
             <Eyebrow>The partnership process</Eyebrow>
@@ -98,8 +98,8 @@ export default async function PartnersPage() {
         </div>
       </section>
 
-      <section className="container-page py-12 md:py-16">
-        <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+      <section id="partnership-inquiry" className="scroll-mt-28 bg-[var(--surface-2)] py-12 md:py-16">
+        <div className="container-page grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
           <div className="text-center">
             <h2 className="text-[clamp(1.5rem,2.5vw,2rem)]">Start a partnership inquiry</h2>
             <p className="mt-3 text-[var(--muted)]">
@@ -117,7 +117,7 @@ export default async function PartnersPage() {
         </div>
       </section>
 
-      <section className="bg-[var(--surface-2)] py-16 md:py-20">
+      <section className="py-16 md:py-20">
         <div className="container-page grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <div className="mx-auto max-w-2xl text-center">
@@ -130,15 +130,18 @@ export default async function PartnersPage() {
         </div>
       </section>
 
-      <CTABand
-        title="Bring the goal. We will help test the fit."
-        body="Start with a partnership inquiry. FOSCOD will review the request before proposing a concept, commitment, or public claim."
-        actions={[
-          { href: "#partnership-inquiry", label: "Start a partnership inquiry" },
-          { href: "/impact", label: "Review verified impact", variant: "secondary" },
-          { href: "/about", label: "See our identity", variant: "ghost" },
-        ]}
-      />
+      <section className="bg-[var(--surface-2)]">
+        <CTABand
+          title="Bring the goal. We will help test the fit."
+          body="Start with a partnership inquiry. FOSCOD will review the request before proposing a concept, commitment, or public claim."
+          actions={[
+            { href: "#partnership-inquiry", label: "Start a partnership inquiry" },
+            { href: "/impact", label: "Review verified impact", variant: "secondary" },
+            { href: "/about", label: "See our identity", variant: "ghost" },
+          ]}
+          tightBottom
+        />
+      </section>
     </>
   );
 }

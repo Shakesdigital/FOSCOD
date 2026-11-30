@@ -148,19 +148,17 @@ export default async function AboutPage() {
       {/* Partners — scrolling carousel */}
       <PartnerLogos eyebrow="Our partners" title="Collaboration across sectors and borders" />
 
-      {/* Want to work with us — CTABand with background and thicker border */}
-      <div className="border-2 border-[var(--border-strong)] py-4">
-        <CTABand
-          title="Want to work with us?"
-          body="Whether you're a university, a funder, a community organization, or an individual — there's a path to partnership."
-          actions={[
-            { href: "/partners", label: "Partner with us" },
-            { href: "/donate", label: "Donate to a project", variant: "secondary" },
-            { href: "/programs/global-learning-exchange", label: "Volunteer or Intern", variant: "ghost" },
-          ]}
-          tightBottom
-        />
-      </div>
+      {/* Want to work with us */}
+      <CTABand
+        title="Want to work with us?"
+        body="Whether you're a university, a funder, a community organization, or an individual — there's a path to partnership."
+        actions={[
+          { href: "/partners", label: "Partner with us" },
+          { href: "/donate", label: "Donate to a project", variant: "secondary" },
+          { href: "/programs/global-learning-exchange", label: "Volunteer or Intern", variant: "ghost" },
+        ]}
+        tightBottom
+      />
     </>
   );
 }

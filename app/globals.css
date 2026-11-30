@@ -327,6 +327,15 @@
 .gle-marquee:focus-within .gle-marquee-track {
   animation-play-state: paused;
 }
+@media (hover: none) {
+  .gle-marquee {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .gle-marquee-track {
+    animation: none;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .gle-marquee {

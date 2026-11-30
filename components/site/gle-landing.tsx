@@ -16,15 +16,8 @@ import { SubNav } from "@/components/site/SubNav";
 
 export { SubNav };
 
-/** SectionBand — a polished full-width section wrapper with consistent rhythm.
- *  Provides subtle background alternation and visual breathing room. */
-const bandBgs: Record<"earth" | "water" | "forest" | "neutral", string> = {
-  earth: "var(--ink)",
-  water: "var(--surface)",
-  forest: "var(--surface-2)",
-  neutral: "var(--surface)",
-};
-
+/** Shared tone gradients — used only as image placeholders, never as
+ *  section backgrounds (landing sections alternate white / mint only). */
 const bandTones: Record<string, string> = {
   earth: "linear-gradient(135deg, #7d3a23, #a8553a 55%, #c98a5f)",
   water: "linear-gradient(135deg, #123f3a, #1c6e66 55%, #5fa39a)",
@@ -32,7 +25,9 @@ const bandTones: Record<string, string> = {
   neutral: "linear-gradient(135deg, #3d3d3d, #5a5a5a 55%, #8a8a8a)",
 };
 
-/** PhotoBand — content paired with a plain, lightly bordered photograph. */
+/** PhotoBand — content paired with a plain, lightly bordered photograph.
+ *  Sits on the alternating white/mint landing rhythm: white by default,
+ *  mint when `surface` is set. */
 export function PhotoBand({
   id,
   eyebrow,
@@ -45,6 +40,7 @@ export function PhotoBand({
   imageAlt,
   align = "left",
   variant = "default", // "default" | "split" | "hero"
+  surface = false,
 }: {
   id?: string;
   eyebrow?: string;
@@ -57,15 +53,14 @@ export function PhotoBand({
   imageAlt?: string;
   align?: "left" | "right";
   variant?: "default" | "split" | "hero";
+  /** mint section background; otherwise white */
+  surface?: boolean;
 }) {
-  const bgColor = bandBgs[tone];
-  const toneGradient = bandTones[tone];
+  const sectionBg = surface ? "bg-[var(--surface-2)]" : "";
 
   const card = (
-    <div
-      className={`w-full max-w-2xl rounded-[var(--radius-xl)] border border-white/15 bg-[color-mix(in_srgb,var(--surface)_92%,transparent)] p-6 md:p-8 lg:p-10 shadow-[var(--shadow-xl)] backdrop-blur-md transition-shadow duration-300 hover:shadow-[var(--shadow-2xl)]`}
-    >
-      {eyebrow && <Eyebrow className="text-[var(--accent-100)]">{eyebrow}</Eyebrow>}
+    <div className="w-full max-w-2xl rounded-[var(--radius-xl)] border border-[var(--border-strong)] bg-[var(--surface)] p-6 md:p-8 lg:p-10">
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h2 id={`${id ?? title}-heading`} className="mt-3 text-[clamp(1.75rem,3vw,2.25rem)] leading-tight tracking-tight">
         {title}
       </h2>
@@ -94,27 +89,21 @@ export function PhotoBand({
     return (
       <section
         id={id}
-        className={`relative isolate overflow-hidden py-12 md:py-16 ${imageUrl ? "" : "bg-[var(--surface-2)]"}`}
+        className={`relative isolate overflow-hidden py-12 md:py-16 ${sectionBg}`}
         aria-labelledby={`${id ?? title}-heading`}
       >
-        <div className="absolute inset-0 -z-20" style={{ background: bgColor }} aria-hidden="true" />
         <div className="container-page">
           {imageUrl ? (
-            <div className="relative max-w-5xl mx-auto">
-              <div className="absolute inset-0 -z-10 rounded-[var(--radius-2xl)] opacity-15" style={{ background: toneGradient }} aria-hidden="true" />
-              <div className="relative rounded-[var(--radius-2xl)] overflow-hidden">
+            <div className="relative mx-auto max-w-5xl">
+              <div className="relative overflow-hidden rounded-[var(--radius-2xl)] border border-[var(--border-strong)]">
                 <img
                   src={imageUrl}
                   alt={imageAlt ?? ""}
                   className="block h-auto w-full object-cover"
                   loading="lazy"
                 />
-                <div className="pointer-events-none absolute inset-0" style={{ background: `linear-gradient(to top, ${bgColor} 0%, transparent 60%)` }} aria-hidden="true" />
               </div>
-              <div className="absolute inset-x-0 bottom-0 -z-10 translate-y-1/2 md:-translate-y-0 md:bottom-auto md:top-1/2 md:translate-y-0 md:left-auto md:right-0 md:w-1/2">
-                <div className="absolute inset-0 rounded-[var(--radius-2xl)] bg-[var(--surface)]/95 backdrop-blur-md shadow-[var(--shadow-xl)]" aria-hidden="true" />
-                <div className="relative p-8 md:p-10 lg:p-12">{card}</div>
-              </div>
+              <div className="mt-8">{card}</div>
             </div>
           ) : (
             <div className={`flex ${align === "right" ? "justify-end" : "justify-start"}`}>{card}</div>
@@ -126,8 +115,7 @@ export function PhotoBand({
 
   if (variant === "split") {
     return (
-      <section id={id} className="relative isolate overflow-hidden py-10 md:py-14" aria-labelledby={`${id ?? title}-heading`}>
-        <div className="absolute inset-0 -z-20" style={{ background: bgColor }} aria-hidden="true" />
+      <section id={id} className={`relative isolate overflow-hidden py-10 md:py-14 ${sectionBg}`} aria-labelledby={`${id ?? title}-heading`}>
         {imageUrl ? (
           <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div className={align === "right" ? "flex lg:order-2 lg:justify-end" : "flex"}>{card}</div>
@@ -151,10 +139,9 @@ export function PhotoBand({
     );
   }
 
-  // Default variant (original behavior, polished)
+  // Default variant
   return (
-    <section id={id} className="relative isolate overflow-hidden py-10 md:py-14" aria-labelledby={`${id ?? title}-heading`}>
-      <div className="absolute inset-0 -z-20" style={{ background: bgColor }} aria-hidden="true" />
+    <section id={id} className={`relative isolate overflow-hidden py-10 md:py-14 ${sectionBg}`} aria-labelledby={`${id ?? title}-heading`}>
       {imageUrl ? (
         <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div className={align === "right" ? "flex lg:order-2 lg:justify-end" : "flex"}>{card}</div>

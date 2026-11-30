@@ -59,7 +59,6 @@ export default async function ProgramsPage() {
         reverse
         tone="earth"
         imageCaption="Theory of Change diagram — add via CMS"
-        surface
         body={
           <>
             <p className="mb-4">
@@ -93,16 +92,18 @@ export default async function ProgramsPage() {
         }
       />
 
-      <CTABand
-        title="Find a responsible fit"
-        body="The program finder helps individuals compare routes. Institutions and funders can begin with a discovery conversation."
-        actions={[
-          { href: "/programs/finder", label: "Open the program finder" },
-          { href: "/partners", label: "Discuss a partnership", variant: "secondary" },
-          { href: "/programs/program-fees", label: "Review fees", variant: "ghost" },
-        ]}
-        tightBottom
-      />
+      <section className="bg-[var(--surface-2)]">
+        <CTABand
+          title="Find a responsible fit"
+          body="The program finder helps individuals compare routes. Institutions and funders can begin with a discovery conversation."
+          actions={[
+            { href: "/programs/finder", label: "Open the program finder" },
+            { href: "/partners", label: "Discuss a partnership", variant: "secondary" },
+            { href: "/programs/program-fees", label: "Review fees", variant: "ghost" },
+          ]}
+          tightBottom
+        />
+      </section>
     </>
   );
 }

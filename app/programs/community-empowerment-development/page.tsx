@@ -201,19 +201,17 @@ export default async function CedpPage() {
       />
 
       {/* 7. Support community-led development — teal/mint brand surface */}
-      <section className="bg-[var(--surface-2)] py-16 md:py-24">
-        <div className="container-page">
-          <CTABand
-            title="Support community-led development"
-            body="Partner on a flagship project, fund priority work, or join as an intern or volunteer."
-            actions={[
-              { href: "/partners", label: "Partner with us" },
-              { href: "/donate", label: "Donate to a project", variant: "secondary" },
-              { href: "/projects", label: "Explore projects", variant: "ghost" },
-            ]}
-            tightBottom
-          />
-        </div>
+      <section className="bg-[var(--surface-2)]">
+        <CTABand
+          title="Support community-led development"
+          body="Partner on a flagship project, fund priority work, or join as an intern or volunteer."
+          actions={[
+            { href: "/partners", label: "Partner with us" },
+            { href: "/donate", label: "Donate to a project", variant: "secondary" },
+            { href: "/projects", label: "Explore projects", variant: "ghost" },
+          ]}
+          tightBottom
+        />
       </section>
     </>
   );

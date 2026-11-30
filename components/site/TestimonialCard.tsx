@@ -73,12 +73,25 @@ export function TestimonialCarousel({
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const regionRef = useRef<HTMLDivElement>(null);
+  const touchStartX = useRef<number | null>(null);
   const count = items.length;
 
   const go = useCallback(
     (next: number) => setIndex((i) => (next + count) % count),
     [count]
   );
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX;
+    const delta = endX === undefined ? 0 : touchStartX.current - endX;
+    touchStartX.current = null;
+    if (Math.abs(delta) < 45 || count <= 1) return;
+    if (delta > 0) go(index + 1);
+    else go(index - 1);
+  };
 
   // Auto-play (pauses on hover)
   useEffect(() => {
@@ -114,6 +127,8 @@ export function TestimonialCarousel({
           aria-label="Community testimonials carousel"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
           onKeyDown={(e) => {
             if (e.key === "ArrowLeft") go(index - 1);
             if (e.key === "ArrowRight") go(index + 1);

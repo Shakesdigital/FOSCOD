@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
@@ -37,8 +37,21 @@ export function ProjectCarousel({
   const count = slides.length;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   const go = useCallback((n: number) => setIndex((i) => (n + count) % count), [count]);
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX;
+    const delta = endX === undefined ? 0 : touchStartX.current - endX;
+    touchStartX.current = null;
+    if (Math.abs(delta) < 45 || count <= 1) return;
+    if (delta > 0) go(index + 1);
+    else go(index - 1);
+  };
 
   useEffect(() => {
     if (count <= 1 || paused) return;
@@ -93,6 +106,8 @@ export function ProjectCarousel({
           onMouseLeave={() => setPaused(false)}
           onFocusCapture={() => setPaused(true)}
           onBlurCapture={() => setPaused(false)}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
         >
           <div
             className="flex transition-transform duration-500 ease-out"

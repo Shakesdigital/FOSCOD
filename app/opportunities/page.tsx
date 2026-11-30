@@ -60,7 +60,7 @@ export default async function OpportunitiesPage({
       />
 
       {/* 2. Title + brief introduction */}
-      <section className="py-14 md:py-20">
+      <section className="bg-[var(--surface-2)] py-14 md:py-20">
         <div className="container-page">
           <div className="max-w-3xl">
             <Eyebrow>Opportunities directory</Eyebrow>
