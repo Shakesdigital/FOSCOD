@@ -11,3 +11,6 @@ next-env.d.ts
 _wireframe_preview.png
 .codex-local/
 supabase/.temp/
+/dist/
+.vinext/
+.cloudflare/
