@@ -7,8 +7,9 @@ import { StatGrid } from "@/components/site/StatGrid";
 import { VideoPlayer } from "@/components/site/VideoPlayer";
 import { TestimonialCarousel } from "@/components/site/TestimonialCard";
 import { RichStory } from "@/components/site/RichStory";
+import { StoryGalleryCarousel } from "@/components/site/StoryGalleryCarousel";
 import { pageMeta } from "@/lib/seo";
-import { getImpactStoryDetail, getAllImpactStoryDetailSlugs, getImpactStories } from "@/lib/content";
+import { getImpactStoryDetail, getAllImpactStoryDetailSlugs, getImpactStories, getImpactStoryGallery } from "@/lib/content";
 import type { HeroSlide } from "@/lib/content";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -34,6 +35,9 @@ export default async function ImpactStoryFullPage({ params }: { params: Promise<
   const { slug } = await params;
   const detail = await getImpactStoryDetail(slug);
   if (!detail) notFound();
+
+  // Photos archived for this story — hero + inline story-body images
+  const galleryImages = getImpactStoryGallery(detail);
 
   // Fetch supplementary data for "read more" sections
   const allStories = await getImpactStories(12);
@@ -103,7 +107,7 @@ export default async function ImpactStoryFullPage({ params }: { params: Promise<
           </section>
         )}
 
-        {/* 4. Video section — centered, balanced two-column, white bg */}
+        {/* 4. Impact film + featured gallery — two-column row, white bg */}
         {(detail.videoUrl || detail.videoTitle) && (
           <section className="py-14 md:py-20">
             <div className="container-page">
@@ -118,8 +122,19 @@ export default async function ImpactStoryFullPage({ params }: { params: Promise<
                   </p>
                 )}
               </div>
-              <div className="mt-10 flex justify-center">
-                <div className="max-w-2xl">
+              <div className="mt-10 grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
+                {/* Left: featured gallery images */}
+                {galleryImages.length > 0 && (
+                  <StoryGalleryCarousel
+                    images={galleryImages}
+                    tone={detail.tone}
+                    galleryHref={`/impact/stories/${slug}/gallery`}
+                    galleryLabel="See all images"
+                  />
+                )}
+
+                {/* Right: the impact film */}
+                <div className={galleryImages.length > 0 ? "" : "mx-auto w-full max-w-2xl lg:col-span-2"}>
                   <VideoPlayer
                     videoUrl={detail.videoUrl}
                     thumbnailUrl={detail.videoThumbnailUrl}
@@ -202,8 +217,7 @@ export default async function ImpactStoryFullPage({ params }: { params: Promise<
             body="Explore our full collection of impact stories, videos, and community experiences — all verified and consent-approved."
             actions={[
               { href: "/impact/stories", label: "See all impacts" },
-              { href: "/impact/stories", label: "Impact story archive", variant: "secondary" },
-              { href: "/donate", label: "Donate to a project", variant: "ghost" },
+              { href: "/donate", label: "Donate to a project", variant: "secondary" },
             ]}
             tightBottom
           />

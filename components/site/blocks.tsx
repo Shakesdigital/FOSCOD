@@ -137,20 +137,56 @@ export function Prose({ children }: { children: ReactNode }) {
   );
 }
 
-/** A simple two-column block: heading/intro on the left, content on the right. */
+/** A simple two-column block: heading/intro on the left, content on the right.
+ *  When `imageUrl` is provided the header is centred on top and the section
+ *  becomes an image-left / content-right layout (used by the CEDP area pages). */
 export function SplitSection({
   eyebrow,
   title,
   children,
   surface = false,
+  imageUrl,
+  imageAlt,
+  imageTone = "forest",
+  imageRatio = "4/3",
+  bg,
 }: {
   eyebrow?: string;
   title: string;
   children: ReactNode;
   surface?: boolean;
+  imageUrl?: string | null;
+  imageAlt?: string | null;
+  imageTone?: "earth" | "water" | "forest";
+  imageRatio?: string;
+  /** full Tailwind background class — overrides surface */
+  bg?: string;
 }) {
+  if (imageUrl !== undefined) {
+    return (
+      <section className={`py-16 md:py-20 ${bg ?? (surface ? "bg-[var(--surface-2)]" : "")}`}>
+        <div className="container-page">
+          <div className="mx-auto max-w-2xl text-center">
+            {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+            <h2 className="mt-4 text-[clamp(1.7rem,3vw,2.3rem)]">{title}</h2>
+          </div>
+          <div className="mt-10 grid items-center gap-10 md:grid-cols-2">
+            <PhotoSlot
+              caption={imageAlt || title}
+              tone={imageTone}
+              ratio={imageRatio}
+              imageUrl={imageUrl ?? undefined}
+              alt={imageAlt ?? title}
+            />
+            <div>{children}</div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <section className={`py-16 md:py-20 ${surface ? "bg-[var(--surface-2)]" : ""}`}>
+    <section className={`py-16 md:py-20 ${bg ?? (surface ? "bg-[var(--surface-2)]" : "")}`}>
       <div className="container-page grid gap-10 md:grid-cols-[0.8fr_1.2fr]">
         <div>
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
@@ -661,6 +697,7 @@ export function IntroSection({
   surface = false,
   bg,
   align = "left",
+  bodyAlign = "left",
   noImage = false,
 }: {
   title: string;
@@ -674,6 +711,8 @@ export function IntroSection({
   /** full Tailwind background class, e.g. "bg-[var(--forest-50)]" — overrides surface */
   bg?: string;
   align?: "left" | "center";
+  /** alignment of the body copy when an image is present */
+  bodyAlign?: "left" | "right";
   noImage?: boolean;
 }) {
   return (
@@ -717,16 +756,18 @@ export function IntroSection({
                 />
               )}
             </div>
-            <div className={align === "center" ? "text-center" : ""}>
+            <div className={align === "center" ? (bodyAlign === "right" ? "text-left md:text-right" : "text-center") : ""}>
               {body.split("\n\n").map((para, i) => (
                 <p key={i} className={i > 0 ? "mt-4 text-[var(--ink-soft)]" : "text-[var(--ink-soft)]"} style={{ lineHeight: "1.6" }}>
                   {para}
                 </p>
               ))}
               {ctaLabel && ctaHref && (
-                <Button href={ctaHref} variant="secondary" size="sm" className="mt-6">
-                  {ctaLabel}
-                </Button>
+                <div className={`mt-6 ${bodyAlign === "right" ? "flex md:justify-end" : ""}`}>
+                  <Button href={ctaHref} variant="secondary" size="sm">
+                    {ctaLabel}
+                  </Button>
+                </div>
               )}
             </div>
           </div>

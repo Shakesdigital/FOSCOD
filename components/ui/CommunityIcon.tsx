@@ -14,6 +14,7 @@ import { SVGProps } from "react";
 
 export type CommunityIconName =
   | "volunteer"
+  | "intern"
   | "partner"
   | "donate"
   | "energy"
@@ -26,24 +27,33 @@ export type CommunityIconName =
   | "enterprise";
 
 const iconPaths: Record<CommunityIconName, string[]> = {
-  // Person / volunteer figure — globe at feet
+  // People together — volunteering / community participation
   volunteer: [
-    "M12 2v6m4.23-3.77A8 8 0 0 1 12 20h0M12 2A8 8 0 0 0 4 10h8z",
-    "M10 12l2 2 4-4",
-    "M9 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+    "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
+    "M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8",
+    "M22 21v-2a4 4 0 0 0-3-3.87",
+    "M16 3.13a4 4 0 0 1 0 7.75",
+  ],
+  // Graduation cap — internship / structured learning placement
+  intern: [
+    "M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z",
+    "M22 10v6",
+    "M6 12.5V16a6 3 0 0 0 12 0v-3.5",
   ],
   // Two hands meeting — partnership / handshake
   partner: [
-    "M12 5v14",
-    "M5 12h14",
-    "M8 8l4 4 4-4",
-    "M8 16l4-4 4 4",
+    "m11 17 2 2a1 1 0 1 0 3-3",
+    "m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4",
+    "m21 3 1 11h-2",
+    "M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3",
+    "M3 4h8",
   ],
-  // Heart with hands — donation / giving
+  // Open hand holding a heart — donation / giving
   donate: [
-    "M12 21s-6-4.35-6-10a6 6 0 0 1 12 0C18 16.65 12 21 12 21z",
-    "M9 8a3 3 0 1 0 6 0 3 3 0 0 0-6 0z",
-    "M12 12v6",
+    "M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16",
+    "m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9",
+    "m2 15 6 6",
+    "M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z",
   ],
   // Sun with solar panels — clean energy
   energy: [
@@ -93,6 +103,7 @@ const iconPaths: Record<CommunityIconName, string[]> = {
 
 const iconLabels: Record<CommunityIconName, string> = {
   volunteer: "Volunteer",
+  intern: "Internship",
   partner: "Partnership",
   donate: "Donate",
   energy: "Energy",

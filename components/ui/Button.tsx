@@ -27,6 +27,16 @@ const variants: Record<Variant, string> = {
     "bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-2)] focus-visible:outline-white",
 };
 
+/** Shared button classes — also used to style non-interactive CTA labels
+ *  rendered inside a card that is already a link. */
+export function buttonClasses(
+  variant: Variant = "primary",
+  size: Size = "md",
+  className = ""
+) {
+  return `${base} ${sizes[size]} ${variants[variant]} ${className}`;
+}
+
 type ButtonAsLink = {
   href: string;
   variant?: Variant;
@@ -54,7 +64,7 @@ export function Button({
       ? resolveOpportunityCtaHref(href, typeof children === "string" ? children : undefined)
       : href) ?? href;
   return (
-    <Link href={resolvedHref} className={`${base} ${sizes[size]} ${variants[variant]} ${className}`} {...rest}>
+    <Link href={resolvedHref} className={buttonClasses(variant, size, className)} {...rest}>
       {children}
     </Link>
   );

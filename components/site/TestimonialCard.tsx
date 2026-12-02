@@ -62,6 +62,7 @@ export function TestimonialCarousel({
   items,
   cta,
   surface = false,
+  bare = false,
 }: {
   eyebrow?: string;
   title?: string;
@@ -69,6 +70,8 @@ export function TestimonialCarousel({
   items: { quote: string; name: string; role?: string; photoUrl?: string; photoAlt?: string; tone?: "earth" | "water" | "forest" }[];
   cta?: { href: string; label: string };
   surface?: boolean;
+  /** Render only the carousel (no section padding, header, or container). */
+  bare?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -107,10 +110,10 @@ export function TestimonialCarousel({
   if (count === 0) return null;
 
   return (
-    <div className={`py-14 md:py-20 ${surface ? "bg-[var(--surface-2)]" : ""}`}>
-      <div className="container-page">
+    <div className={bare ? "" : `py-14 md:py-20 ${surface ? "bg-[var(--surface-2)]" : ""}`}>
+      <div className={bare ? "" : "container-page"}>
         {/* Section header — centered, no repetition on the left */}
-        {(eyebrow || title) && (
+        {!bare && (eyebrow || title) && (
           <div className="mx-auto max-w-2xl text-center">
             {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
             {title && <h2 className="mt-4 text-[clamp(1.7rem,3vw,2.3rem)]">{title}</h2>}
@@ -121,7 +124,7 @@ export function TestimonialCarousel({
         {/* Carousel */}
         <div
           ref={regionRef}
-          className="relative mt-10"
+          className={bare ? "relative" : "relative mt-10"}
           role="region"
           aria-roledescription="carousel"
           aria-label="Community testimonials carousel"

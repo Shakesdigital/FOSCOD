@@ -155,8 +155,7 @@ export default async function ImpactStoryPage({ params }: { params: Promise<{ sl
         body="Explore our full collection of impact stories, videos, and community experiences."
         actions={[
           { href: "/impact/stories", label: "See all impacts" },
-          { href: "/impact/stories", label: "Impact story archive", variant: "secondary" },
-          { href: "/stories", label: "Read blog stories", variant: "ghost" },
+          { href: "/donate", label: "Donate to a project", variant: "secondary" },
         ]}
         tightBottom
       />

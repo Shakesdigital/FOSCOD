@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { CommunityIcon, resolveCommunityIcon } from "@/components/ui/CommunityIcon";
 import { resolveOpportunityCtaHref } from "@/lib/opportunity-cta";
@@ -131,16 +131,21 @@ export function ContentCard({
         </p>
       )}
       {children && <div className="mt-2">{children}</div>}
-      {resolvedHref && (
-        <Button
-          href={resolvedHref}
-          variant="secondary"
-          size="sm"
-          className="mt-4 self-start"
-        >
-          {ctaLabel}
-        </Button>
-      )}
+      {resolvedHref &&
+        (asLink ? (
+          <span className={buttonClasses("secondary", "sm", "mt-4 self-start")}>
+            {ctaLabel}
+          </span>
+        ) : (
+          <Button
+            href={resolvedHref}
+            variant="secondary"
+            size="sm"
+            className="mt-4 self-start"
+          >
+            {ctaLabel}
+          </Button>
+        ))}
     </div>
   );
 

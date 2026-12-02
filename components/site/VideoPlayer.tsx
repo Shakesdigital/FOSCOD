@@ -50,7 +50,7 @@ export function VideoPlayer({
     <div className={`relative group ${className}`}>
       {playing && embedUrl ? (
         <div
-          className="absolute inset-0 z-20 aspect-video w-full rounded-[var(--radius-lg)]"
+          className="relative z-20 aspect-video w-full rounded-[var(--radius-lg)]"
           style={{ minHeight: "200px" }}
         >
           <iframe

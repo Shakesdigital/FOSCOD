@@ -82,8 +82,16 @@ export default async function CedpAreaPage({ params }: { params: Promise<{ slug:
       {/* 1. Hero — white */}
       <HeroSlider slides={heroSlides} />
 
-      {/* 2. Description — mint */}
-      <SplitSection eyebrow="What we do" title={area.title} surface>
+      {/* 2. Description — mint: centred header, image left, prose right */}
+      <SplitSection
+        eyebrow="What we do"
+        title={area.title}
+        surface
+        imageUrl={area.heroImageUrl}
+        imageAlt={area.heroImageAlt}
+        imageTone={area.tone}
+        imageRatio="4/3"
+      >
         <Prose>
           <p>{area.description}</p>
           <p className="mt-4">
@@ -115,7 +123,8 @@ export default async function CedpAreaPage({ params }: { params: Promise<{ slug:
                   kicker={p.theme}
                   imageRatio="16/10"
                   tone={(["forest", "water", "earth"] as const)[i % 3]}
-                  tag={p.theme}
+                  imageUrl={p.imageUrl}
+                  imageAlt={p.imageAlt}
                   asLink={true}
                 />
               </li>

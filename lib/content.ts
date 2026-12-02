@@ -47,6 +47,8 @@ export type FeaturedProject = {
   location: string;
   summary: string;
   href: string;
+  imageUrl?: string;
+  imageAlt?: string;
 };
 
 export type ProjectListItem = {
@@ -237,6 +239,8 @@ const featuredProjects: FeaturedProject[] = [
     location: "Kalagala Parish, Buikwe District",
     summary: "A community reforestation campaign in FOSCOD's core CEDP implementation area.",
     href: "/projects/greening-kalagala",
+    imageUrl: "/images/projects/greening-kalagala.jpg",
+    imageAlt: "Community tree planting along the Mabira Forest edge",
   },
   {
     slug: "water-spring-protection-naluvule",
@@ -245,6 +249,8 @@ const featuredProjects: FeaturedProject[] = [
     location: "Naluvule, Buikwe District",
     summary: "Community-led protection of a natural water spring in Naluvule.",
     href: "/projects/water-spring-protection-naluvule",
+    imageUrl: "/images/projects/water-spring-protection.jpg",
+    imageAlt: "Protected community water spring with a collection chamber",
   },
   {
     slug: "solar-powered-water-system-naluvule",
@@ -253,6 +259,8 @@ const featuredProjects: FeaturedProject[] = [
     location: "Naluvule, Buikwe District",
     summary: "A solar-powered water initiative linking renewable energy with community water access.",
     href: "/projects/solar-powered-water-system-naluvule",
+    imageUrl: "/images/projects/solar-water-system.jpg",
+    imageAlt: "Solar-powered borehole pump and storage tanks in Naluvule",
   },
   {
     slug: "coffee-farming-mobilization",
@@ -261,6 +269,8 @@ const featuredProjects: FeaturedProject[] = [
     location: "Kalagala Parish, Buikwe District",
     summary: "Community mobilization around coffee farming and resilient local livelihoods.",
     href: "/projects/coffee-farming-mobilization",
+    imageUrl: "/images/projects/coffee-farming.jpg",
+    imageAlt: "Coffee farmers sorting harvested beans in Kalagala",
   },
   {
     slug: "carbon-credit-project",
@@ -269,6 +279,8 @@ const featuredProjects: FeaturedProject[] = [
     location: "Kalagala Parish, Buikwe District",
     summary: "A planned clean-cookstove and reforestation initiative aligned with Gold Standard and Verra REDD+ methodologies.",
     href: "/projects/carbon-credit-project",
+    imageUrl: "/images/projects/carbon-credit.jpg",
+    imageAlt: "Household using an improved clean cookstove",
   },
 ];
 
@@ -708,6 +720,7 @@ export type ImpactCard = {
   excerpt: string;
   href?: string;
   video?: boolean;
+  videoUrl?: string | null;
   media?: boolean;
   imageUrl?: string | null;
   imageAlt?: string | null;
@@ -745,9 +758,9 @@ const impactStories: ImpactCard[] = [
 ];
 
 const impactVideos: ImpactCard[] = [
-  { title: "Meet our host families", excerpt: "A short film on the families who open their homes to every cohort.", video: true, href: "/stories/celebrating-our-host-families", tone: "earth" },
-  { title: "A project handover", excerpt: "What it looks like when a community takes full ownership of its work.", video: true, href: "/stories", tone: "water" },
-  { title: "Cohort debrief 2025", excerpt: "This year's interns on what they built and learned across four districts.", video: true, href: "/stories/internship-debrief-2025", tone: "forest" },
+  { title: "Meet our host families", excerpt: "A short film on the families who open their homes to every cohort.", video: true, href: "/stories", tone: "earth" },
+  { title: "A project handover", excerpt: "What it looks like when a community takes full ownership of its work.", video: true, href: "/impact/stories", tone: "water" },
+  { title: "Cohort debrief 2025", excerpt: "This year's interns on what they built and learned across four districts.", video: true, href: "/stories", tone: "forest" },
 ];
 
 const communityExperiences: ImpactCard[] = [
@@ -794,6 +807,7 @@ async function getStoryCards(category: string, fallback: ImpactCard[]): Promise<
         excerpt: s.excerpt ?? "",
         href: `/stories/${s.slug}`,
         video: Boolean(s.video_url),
+        videoUrl: s.video_url ?? undefined,
         imageUrl: s.featured_image_url ?? undefined,
         imageAlt: s.featured_image_alt ?? undefined,
       }));
@@ -807,7 +821,7 @@ export async function getImpactStoryCards(): Promise<ImpactCard[]> {
 }
 
 export async function getImpactVideos(): Promise<ImpactCard[]> {
-  return getStoryCards("Impact Video", []);
+  return getStoryCards("Impact Video", impactVideos);
 }
 
 export async function getCommunityExperiences(): Promise<ImpactCard[]> {
@@ -2587,6 +2601,8 @@ export type CedpAreaProject = {
   summary: string;
   href: string;
   customCtaLabel?: string;
+  imageUrl?: string | null;
+  imageAlt?: string | null;
 };
 
 export type CedpAreaImpact = {
@@ -2624,11 +2640,18 @@ const cedpAreasFallback: CedpArea[] = [
     heroCta3: { href: "/partners", label: "Partner on climate resilience" },
     getInvolvedCards: [
       {
-        title: "Volunteer intern",
-        body: "Join a supervised placement in solar energy, clean cooking, or ecosystem restoration — with local support and a host-family experience.",
-        href: "/opportunities",
-        ctaLabel: "Explore opportunities",
-        icon: "energy",
+        title: "Volunteer",
+        body: "Join a supervised field placement in solar energy, clean cooking, or ecosystem restoration — with local support and a host-family experience.",
+        href: "/opportunities?type=volunteer",
+        ctaLabel: "Explore volunteering",
+        icon: "volunteer",
+      },
+      {
+        title: "Intern",
+        body: "Build practical experience through a structured internship in renewable energy, climate adaptation, or carbon finance.",
+        href: "/opportunities?type=internship",
+        ctaLabel: "Explore internships",
+        icon: "intern",
       },
       {
         title: "Partner with us",
@@ -2661,11 +2684,18 @@ const cedpAreasFallback: CedpArea[] = [
     heroCta3: { href: "/partners", label: "Partner on WASH" },
     getInvolvedCards: [
       {
-        title: "Volunteer intern",
+        title: "Volunteer",
         body: "Work on safe-water infrastructure, sanitation campaigns, or hygiene education with full local supervision and 24/7 support.",
-        href: "/opportunities",
-        ctaLabel: "Explore opportunities",
-        icon: "water",
+        href: "/opportunities?type=volunteer",
+        ctaLabel: "Explore volunteering",
+        icon: "volunteer",
+      },
+      {
+        title: "Intern",
+        body: "Gain field experience in WASH engineering, water-quality monitoring, or community health promotion.",
+        href: "/opportunities?type=internship",
+        ctaLabel: "Explore internships",
+        icon: "intern",
       },
       {
         title: "Partner with us",
@@ -2698,11 +2728,18 @@ const cedpAreasFallback: CedpArea[] = [
     heroCta3: { href: "/partners", label: "Partner on enterprise" },
     getInvolvedCards: [
       {
-        title: "Volunteer intern",
+        title: "Volunteer",
         body: "Support climate-smart agriculture, green enterprise incubation, or women's economic empowerment programs with field-based supervision.",
-        href: "/opportunities",
-        ctaLabel: "Explore opportunities",
-        icon: "livelihoods",
+        href: "/opportunities?type=volunteer",
+        ctaLabel: "Explore volunteering",
+        icon: "volunteer",
+      },
+      {
+        title: "Intern",
+        body: "Build practical experience in enterprise development, market linkages, or financial inclusion with a local host team.",
+        href: "/opportunities?type=internship",
+        ctaLabel: "Explore internships",
+        icon: "intern",
       },
       {
         title: "Partner with us",
@@ -2736,6 +2773,8 @@ const cedpAreaImpactsFallback: Record<string, CedpAreaImpact[]> = {
       title: "Solar-powered salon in Naluvule",
       excerpt:
         "A solar-powered hair salon turned an unreliable income into a growing business — clean energy powering livelihoods.",
+      imageUrl: "/images/cedp/impacts/solar-salon.jpg",
+      imageAlt: "Solar-powered hair salon in Naluvule village",
       story:
         "In Naluvule, a community member used a shared solar microgrid to power a hair salon. Reliable evening electricity opened evenings for clients and enabled a small fridge for beauty products. Within a year, the salon doubled its customer base and the owner hired two apprentices.",
       href: "/impact/stories/solar-powered-salon-naluvule/full",
@@ -2746,6 +2785,8 @@ const cedpAreaImpactsFallback: Record<string, CedpAreaImpact[]> = {
     {
       title: "Biochar from water hyacinth",
       excerpt: "Invasive water hyacinth becomes biochar — healthier soil, cleaner cooking, and new income.",
+      imageUrl: "/images/cedp/impacts/biochar.jpg",
+      imageAlt: "Community producing biochar from water hyacinth",
       story:
         "Women's groups in Kalagala collect water hyacinth from local waterways, dry it, and produce biochar. The biochar improves soil fertility and is used as a clean-cooking fuel, reducing firewood demand while creating a modest saleable product.",
       href: "/impact/stories/biochar-from-water-hyacinth/full",
@@ -2756,6 +2797,8 @@ const cedpAreaImpactsFallback: Record<string, CedpAreaImpact[]> = {
     {
       title: "Tree planting and forest-edge protection",
       excerpt: "Community tree planting along the Mabira Forest edge rebuilds degraded land and protects watersheds.",
+      imageUrl: "/images/cedp/impacts/forest-edge.jpg",
+      imageAlt: "Community tree planting at the forest edge",
       story:
         "Through the Greening Kalagala campaign, communities planted native species along forest boundaries. Seedlings are maintained by village conservation groups with monitoring led by local youth.",
       href: "/impact/stories/greening-kalagala/full",
@@ -2769,6 +2812,8 @@ const cedpAreaImpactsFallback: Record<string, CedpAreaImpact[]> = {
       title: "Protected spring in Naluvule",
       excerpt:
         "Community protection of a natural spring improved water access and quality for 120 households.",
+      imageUrl: "/images/cedp/impacts/protected-spring.jpg",
+      imageAlt: "Community members protecting a natural water spring",
       story:
         "Residents of Naluvule fenced and gated a natural spring, built a collection chamber, and established a water user committee to manage upkeep. Water-quality tests showed a 90% reduction in E. coli after three months of protected use.",
       href: "/impact/stories/water-is-life-lubani/full",
@@ -2780,6 +2825,8 @@ const cedpAreaImpactsFallback: Record<string, CedpAreaImpact[]> = {
       title: "Solar-powered water system",
       excerpt:
         "A solar pump linked to a community distribution network gives reliable water access without grid dependence.",
+      imageUrl: "/images/cedp/impacts/solar-water.jpg",
+      imageAlt: "Solar-powered borehole pump with storage tanks",
       story:
         "FOSCOD installed a solar-powered borehole pump in Naluvule with storage tanks and a piped distribution network. The system is owned and maintained by a trained community water committee.",
       href: "/impact/stories/solar-powered-water-system-naluvule/full",
@@ -2790,6 +2837,8 @@ const cedpAreaImpactsFallback: Record<string, CedpAreaImpact[]> = {
     {
       title: "CLTS triggering across five communities",
       excerpt: "Community-Led Total Sanitation campaigns improved latrine coverage and hygiene behaviour.",
+      imageUrl: "/images/cedp/impacts/clts.jpg",
+      imageAlt: "Community hygiene education session",
       story:
         "Through facilitated community dialogues, all five Kalagala Parish communities constructed improved latrines and adopted consistent handwashing practices at critical times.",
       href: "/impact/stories/clts-five-communities/full",
@@ -2803,6 +2852,8 @@ const cedpAreaImpactsFallback: Record<string, CedpAreaImpact[]> = {
       title: "Coffee farming mobilization",
       excerpt:
         "Farmer groups adopted climate-smart practices, improving yields and quality while reducing input costs.",
+      imageUrl: "/images/cedp/impacts/coffee.jpg",
+      imageAlt: "Farmers sorting and processing coffee in Kalagala",
       story:
         "Through participatory training, coffee farmers in Kalagala adopted shade-grown intercropping, post-harvest handling improvements, and direct-markets connections. Average yields rose 22% in the first season.",
       href: "/impact/stories/coffee-farming-mobilization/full",
@@ -2814,6 +2865,8 @@ const cedpAreaImpactsFallback: Record<string, CedpAreaImpact[]> = {
       title: "Women-led green enterprises",
       excerpt:
         "Savings groups turned green enterprise ideas into small businesses — from stove production to eco-tourism.",
+      imageUrl: "/images/cedp/impacts/women-enterprise.jpg",
+      imageAlt: "Women's enterprise training session",
       story:
         "Women's savings groups received enterprise training, micro-grants, and mentorship. Graduates launched stove-production units, kitchen-garden supply kiosks, and community eco-tourism guiding.",
       href: "/impact/stories/women-led-green-enterprises/full",
@@ -2824,6 +2877,8 @@ const cedpAreaImpactsFallback: Record<string, CedpAreaImpact[]> = {
     {
       title: "Reintroducing native tree species",
       excerpt: "Farmers integrated native trees into coffee plots, improving soil health and creating a second income.",
+      imageUrl: "/images/cedp/impacts/agroforestry.jpg",
+      imageAlt: "Coffee farm with intercropped fruit and timber trees",
       story:
         "Through the Greening Kalagala campaign, farmers intercropped coffee with indigenous fruit and timber trees. The trees provide shade, prevent erosion, and generate additional income from fruit and timber sales.",
       href: "/impact/stories/agroforestry-native-trees/full",
@@ -2892,13 +2947,21 @@ export async function getCedpAreaProjects(areaSlug: string): Promise<CedpAreaPro
       const { data } = (await supabase
         .from("cedp_area_projects")
         .select(
-          "custom_cta_label,order_column,projects!inner(slug,title,theme,location,excerpt,featured_image_url)"
+          "custom_cta_label,order_column,projects!inner(slug,title,theme,location,excerpt,featured_image_url,featured_image_alt)"
         )
         .eq("area_id", area.id)
         .order("order_column", { ascending: true })) ?? { data: null };
       if (data && data.length) {
         return (data as any[]).map((row) => {
-          const p = row.projects as { slug: string; title: string; theme?: string; location?: string; excerpt?: string };
+          const p = row.projects as {
+            slug: string;
+            title: string;
+            theme?: string;
+            location?: string;
+            excerpt?: string;
+            featured_image_url?: string | null;
+            featured_image_alt?: string | null;
+          };
           return {
             slug: p.slug,
             title: p.title,
@@ -2907,6 +2970,12 @@ export async function getCedpAreaProjects(areaSlug: string): Promise<CedpAreaPro
             summary: p.excerpt ?? "",
             href: `/projects/${p.slug}`,
             customCtaLabel: row.custom_cta_label ?? "Read more about the project",
+            imageUrl:
+              p.featured_image_url ??
+              featuredProjects.find((f) => f.slug === p.slug)?.imageUrl,
+            imageAlt:
+              p.featured_image_alt ??
+              featuredProjects.find((f) => f.slug === p.slug)?.imageAlt,
           };
         });
       }
@@ -2928,6 +2997,8 @@ function getCedpAreaProjectsFallback(areaSlug: string): CedpAreaProject[] {
       summary: p.summary,
       href: p.href,
       customCtaLabel: "Read more about the project",
+      imageUrl: p.imageUrl,
+      imageAlt: p.imageAlt,
     }));
 }
 
@@ -3164,6 +3235,44 @@ const impactStoryDetailsFallback: Record<string, ImpactStoryDetail> = {
     testimonialsCta: { href: "/testimonials", label: "Read more from the community" },
   },
 };
+
+export type StoryGalleryImage = {
+  url: string;
+  alt?: string;
+  caption?: string;
+};
+
+/** Collect the archived photo set for an impact story — every inline image
+ *  block from the visual story body plus the hero image, de-duplicated by URL. */
+export function getImpactStoryGallery(detail: ImpactStoryDetail): StoryGalleryImage[] {
+  const images: StoryGalleryImage[] = [];
+  const seen = new Set<string>();
+
+  const add = (image: StoryGalleryImage) => {
+    if (!image.url || seen.has(image.url)) return;
+    seen.add(image.url);
+    images.push(image);
+  };
+
+  for (const block of detail.storyBody) {
+    if (block.type !== "image" || !block.imageUrl) continue;
+    add({
+      url: block.imageUrl,
+      alt: block.imageAlt || block.caption || detail.title,
+      caption: block.caption || block.imageAlt || detail.title,
+    });
+  }
+
+  if (detail.heroImageUrl) {
+    add({
+      url: detail.heroImageUrl,
+      alt: detail.heroImageAlt || detail.title,
+      caption: detail.heroImageAlt || detail.title,
+    });
+  }
+
+  return images;
+}
 
 export async function getImpactStoryDetail(slug: string): Promise<ImpactStoryDetail | null> {
   if (isSupabaseConfigured()) {

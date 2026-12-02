@@ -4,9 +4,11 @@ import type { InvolvementCard } from "@/lib/content";
 
 /** Canonical pathway cards. CMS rows duplicate each card with image and icon
  *  variants (and titles vary: "Donate to a cause" vs "Donate to our project"),
- *  so incoming cards are reduced to exactly these three, icon-based, no image. */
+ *  so incoming cards are reduced to exactly these four, icon-based, no image.
+ *  Icons come from the global CommunityIcon set used across the site. */
 const canonicalCards: { match: RegExp; icon: string }[] = [
   { match: /^volunteer/i, icon: "volunteer" },
+  { match: /^intern/i, icon: "intern" },
   { match: /^partner/i, icon: "partner" },
   { match: /^donate/i, icon: "donate" },
 ];
@@ -49,7 +51,7 @@ export function HowYouCanGetInvolved({
           {intro && <p className="mt-4 text-lg leading-relaxed text-[var(--ink-soft)]">{intro}</p>}
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={`mt-12 grid gap-6 sm:grid-cols-2 ${normalized.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
           {normalized.map((card, i) => (
             <div key={card.title} className="group h-full">
               <ContentCard

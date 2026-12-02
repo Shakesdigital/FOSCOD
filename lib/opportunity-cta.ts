@@ -46,5 +46,8 @@ export function resolveOpportunityCtaHref(
   label?: string | null
 ): string | undefined {
   if (!href) return href;
+  // Keep explicit opportunity-directory links (including pre-set filters such
+  // as /opportunities?type=internship) exactly as authored.
+  if (href.startsWith(OPPORTUNITIES_HREF)) return href;
   return isExploreOpportunitiesCta(label) ? OPPORTUNITIES_HREF : href;
 }
