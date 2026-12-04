@@ -4,8 +4,9 @@ import { Section, SectionHeader } from "@/components/site/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ContentCard } from "@/components/ui/ContentCard";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
+import { HowYouCanGetInvolved } from "@/components/home/HowYouCanGetInvolved";
 import { pageMeta } from "@/lib/seo";
-import { getCedpAreasOfFocus, getCedpImpactCards, getCedpHeroSlides, getCedpAccomplishments, type CedpAccomplishment } from "@/lib/content";
+import { getCedpAreasOfFocus, getCedpImpactCards, getCedpHeroSlides, getCedpAccomplishments, type CedpAccomplishment, type InvolvementCard } from "@/lib/content";
 
 export const metadata = pageMeta(
   "Community Empowerment and Development Program (CEDP)",
@@ -15,6 +16,13 @@ export const metadata = pageMeta(
 const workRegions = [
   { name: "Jinja", detail: "Global Learning and Education partnerships connect learners with locally led work across community development themes.", href: "/programs/community-empowerment-development/jinja" },
   { name: "Buikwe", detail: "Community Empowerment and Development works with our local partner in Kgalagalla Parish's five communities.", href: "/programs/community-empowerment-development/buikwe" },
+];
+
+const getInvolvedCards: InvolvementCard[] = [
+  { title: "Volunteer", body: "Contribute your time and skills to community-led development with local supervision.", href: "/opportunities?type=volunteer", ctaLabel: "Explore volunteer opportunities", icon: "volunteer" },
+  { title: "Intern", body: "Build practical experience through a supervised placement connected to a community priority.", href: "/opportunities?type=internship", ctaLabel: "Explore internships", icon: "volunteer" },
+  { title: "Partner with us", body: "Work with FOSCOD and local partners on community-defined development priorities.", href: "/partners", ctaLabel: "Discuss a partnership", icon: "partner" },
+  { title: "Donate to a project", body: "Enquire about supporting a current CEDP project. FOSCOD will confirm its scope and approved giving route.", href: "/donate?project=Community%20Empowerment%20and%20Development", ctaLabel: "Support a CEDP project", icon: "donate" },
 ];
 
 function accomplishmentTone(areaSlug: string | null): "earth" | "water" | "forest" {
@@ -160,6 +168,14 @@ export default async function CedpPage() {
           tag: c.tag,
           ctaLabel: c.ctaLabel,
         }))}
+      />
+
+      <HowYouCanGetInvolved
+        cards={getInvolvedCards}
+        eyebrow="How you can get involved"
+        title="Support community-led development"
+        intro="Volunteer, learn through an internship, partner with local organizations, or support a CEDP project."
+        surface
       />
 
       {/* 7. Support community-led development — teal/mint brand surface */}
