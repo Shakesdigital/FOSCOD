@@ -5,7 +5,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ContentCard } from "@/components/ui/ContentCard";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { pageMeta } from "@/lib/seo";
-import { getCedpAreasOfFocus, getCedpImpactCards, getCedpHeroSlides, getCedpAccomplishments } from "@/lib/content";
+import { getCedpAreasOfFocus, getCedpImpactCards, getCedpHeroSlides, getCedpAccomplishments, type CedpAccomplishment } from "@/lib/content";
 
 export const metadata = pageMeta(
   "Community Empowerment and Development Program (CEDP)",
@@ -16,6 +16,18 @@ const workRegions = [
   { name: "Jinja", detail: "Global Learning and Education partnerships connect learners with locally led work across community development themes.", href: "/programs/community-empowerment-development/jinja" },
   { name: "Buikwe", detail: "Community Empowerment and Development works with our local partner in Kgalagalla Parish's five communities.", href: "/programs/community-empowerment-development/buikwe" },
 ];
+
+function accomplishmentTone(areaSlug: string | null): "earth" | "water" | "forest" {
+  if (areaSlug === "clean-energy-climate-resilience") return "earth";
+  if (areaSlug === "water-sanitation-community-health") return "water";
+  return "forest";
+}
+
+function completionLabel(a: CedpAccomplishment): string {
+  if (!a.period) return "";
+  if (a.kind === "output") return `Completed ${a.period}`;
+  return a.period;
+}
 
 export default async function CedpPage() {
   const [heroSlides, areasOfFocus, impactCards, accomplishments] =
