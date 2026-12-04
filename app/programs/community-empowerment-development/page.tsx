@@ -6,7 +6,7 @@ import { ContentCard } from "@/components/ui/ContentCard";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { HowYouCanGetInvolved } from "@/components/home/HowYouCanGetInvolved";
 import { pageMeta } from "@/lib/seo";
-import { getCedpAreasOfFocus, getCedpImpactCards, getCedpHeroSlides, getCedpAccomplishments, type CedpAccomplishment, type InvolvementCard } from "@/lib/content";
+import { getCedpAreasOfFocus, getCedpImpactCards, getCedpHeroSlides, getCedpAccomplishments, getGeneralImpactPage, type CedpAccomplishment, type InvolvementCard } from "@/lib/content";
 
 export const metadata = pageMeta(
   "Community Empowerment and Development Program (CEDP)",
@@ -14,8 +14,8 @@ export const metadata = pageMeta(
 );
 
 const workRegions = [
-  { name: "Jinja", detail: "Global Learning and Education partnerships connect learners with locally led work across community development themes.", href: "/programs/community-empowerment-development/jinja" },
-  { name: "Buikwe", detail: "Community Empowerment and Development works with our local partner in Kgalagalla Parish's five communities.", href: "/programs/community-empowerment-development/buikwe" },
+  { name: "Jinja", detail: "Global Learning and Education partnerships connect learners with locally led work across community development themes.", href: "/programs/community-empowerment-development/jinja", impactSlug: "gle", imageAlt: "Global learning and education stories from Jinja" },
+  { name: "Buikwe", detail: "Community Empowerment and Development works with our local partner in Kgalagalla Parish's five communities.", href: "/programs/community-empowerment-development/buikwe", impactSlug: "cedp", imageAlt: "Community-led development impact stories from Buikwe" },
 ];
 
 const getInvolvedCards: InvolvementCard[] = [
@@ -38,12 +38,14 @@ function completionLabel(a: CedpAccomplishment): string {
 }
 
 export default async function CedpPage() {
-  const [heroSlides, areasOfFocus, impactCards, accomplishments] =
+  const [heroSlides, areasOfFocus, impactCards, accomplishments, jinjaImpact, buikweImpact] =
     await Promise.all([
       getCedpHeroSlides(),
       getCedpAreasOfFocus(),
       getCedpImpactCards(),
       getCedpAccomplishments(),
+      getGeneralImpactPage("gle"),
+      getGeneralImpactPage("cedp"),
     ]);
 
   const delivered = accomplishments.filter((a) => a.kind === "output");
@@ -144,9 +146,10 @@ export default async function CedpPage() {
             </p>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {workRegions.map((region) => (
-              <ContentCard key={region.name} title={region.name} excerpt={region.detail} href={region.href} ctaLabel={`Explore work in ${region.name}`} tone="forest" asLink />
-            ))}
+            {workRegions.map((region) => {
+              const storyCards = region.impactSlug === "gle" ? jinjaImpact?.gleStoryCards : buikweImpact?.cdStoryCards;
+              return <ContentCard key={region.name} title={region.name} excerpt={region.detail} href={region.href} ctaLabel={`Explore work in ${region.name}`} tone="forest" imageUrl={storyCards?.find((story) => story.imageUrl)?.imageUrl} imageAlt={region.imageAlt} asLink />;
+            })}
           </div>
         </div>
       </section>
