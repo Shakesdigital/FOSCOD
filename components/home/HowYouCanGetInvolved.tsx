@@ -32,7 +32,7 @@ function normalizeCards(cards: InvolvementCard[]): InvolvementCard[] {
 
 /** HowYouCanGetInvolved — three pathway cards after the homepage programs section.
  *  Replaces the former Featured Projects carousel.
- *  Cards match the ProjectCarousel card design: border, rounded, hover lift, PhotoSlot. */
+ *  Cards share a four-column desktop row and stack responsively on smaller screens. */
 export function HowYouCanGetInvolved({
   cards,
   eyebrow = "How you can get involved",
@@ -58,7 +58,7 @@ export function HowYouCanGetInvolved({
           {intro && <p className="mt-4 text-lg leading-relaxed text-[var(--ink-soft)]">{intro}</p>}
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {normalized.map((card, i) => (
             <div key={card.title} className="group h-full">
               <ContentCard

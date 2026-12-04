@@ -1,12 +1,13 @@
 import { HeroSlider } from "@/components/site/HeroSlider";
-import { Prose, CTABand, CardsCarousel, type GridCard } from "@/components/site/blocks";
+import { Prose, CTABand, type GridCard } from "@/components/site/blocks";
+import { ImpactCarouselLoop } from "@/components/site/ImpactCarouselLoop";
 import { Section, SectionHeader } from "@/components/site/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ContentCard } from "@/components/ui/ContentCard";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { HowYouCanGetInvolved } from "@/components/home/HowYouCanGetInvolved";
 import { pageMeta } from "@/lib/seo";
-import { getCedpAreasOfFocus, getCedpImpactCards, getCedpHeroSlides, getCedpAccomplishments, getGeneralImpactPage, type CedpAccomplishment, type InvolvementCard } from "@/lib/content";
+import { getCedpAreasOfFocus, getCedpImpactCards, getCedpHeroSlides, getCedpAccomplishments, getGeneralImpactPage, type CedpAccomplishment, type InvolvementCard, type ProjectImpactCard } from "@/lib/content";
 
 export const metadata = pageMeta(
   "Community Empowerment and Development Program (CEDP)",
@@ -24,6 +25,22 @@ const getInvolvedCards: InvolvementCard[] = [
   { title: "Partner with us", body: "Work with FOSCOD and local partners on community-defined development priorities.", href: "/partners", ctaLabel: "Discuss a partnership", icon: "partner" },
   { title: "Donate to a project", body: "Enquire about supporting a current CEDP project. FOSCOD will confirm its scope and approved giving route.", href: "/donate?project=Community%20Empowerment%20and%20Development", ctaLabel: "Support a CEDP project", icon: "donate" },
 ];
+
+const impactStoryByProject: Record<string, string> = {
+  "renewable-energy": "biochar-from-water-hyacinth",
+  wash: "water-is-life-lubani",
+  "greening-kalagala": "greening-kalagala-regeneration",
+  "sustainable-livelihood-green-enterprises": "solar-powered-salon-naluvule",
+};
+
+const fullImpactStorySlugs = new Set([
+  "solar-powered-salon-naluvule",
+  "water-is-life-lubani",
+]);
+
+function impactStoryHref(slug: string): string {
+  return `/impact/stories/${slug}${fullImpactStorySlugs.has(slug) ? "/full" : ""}`;
+}
 
 function accomplishmentTone(areaSlug: string | null): "earth" | "water" | "forest" {
   if (areaSlug === "clean-energy-climate-resilience") return "earth";
@@ -60,6 +77,19 @@ export default async function CedpPage() {
     tone: accomplishmentTone(a.areaSlug),
     meta: completionLabel(a),
   }));
+
+  const impactCarouselCards: ProjectImpactCard[] = impactCards.map((card) => {
+    const storySlug = card.storySlug || impactStoryByProject[card.projectSlug || ""];
+    return {
+      title: card.title,
+      excerpt: card.excerpt,
+      imageUrl: card.imageUrl,
+      imageAlt: card.imageAlt,
+      verifiedOutcome: card.verifiedOutcome,
+      href: storySlug ? impactStoryHref(storySlug) : "/impact/stories?program=CEDP",
+      ctaLabel: "Read more",
+    };
+  });
 
   return (
     <>
@@ -155,22 +185,12 @@ export default async function CedpPage() {
       </section>
 
       {/* 6. CEDP Impact — white, one-row, touch-friendly looping carousel */}
-      <CardsCarousel
-        bg="bg-[var(--surface)]"
+      <ImpactCarouselLoop
+        surface
         eyebrow="CEDP impact"
         title="Impact cards from community-led work"
         intro="Verified outcomes from projects across clean energy, water, and livelihoods — each reflecting the priorities communities set for themselves."
-        items={impactCards.map((c) => ({
-          title: c.title,
-          excerpt: c.excerpt,
-          href: c.href,
-          tone: c.tone ?? ("water" as const),
-          kicker: c.verifiedOutcome,
-          imageUrl: c.imageUrl,
-          imageAlt: c.imageAlt,
-          tag: c.tag,
-          ctaLabel: c.ctaLabel,
-        }))}
+        items={impactCarouselCards}
       />
 
       <HowYouCanGetInvolved
