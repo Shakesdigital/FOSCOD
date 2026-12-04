@@ -698,6 +698,7 @@ export function IntroSection({
   bg,
   align = "left",
   bodyAlign = "left",
+  imageSide = "left",
   noImage = false,
 }: {
   title: string;
@@ -713,8 +714,48 @@ export function IntroSection({
   align?: "left" | "center";
   /** alignment of the body copy when an image is present */
   bodyAlign?: "left" | "right";
+  /** Put the image to the right of the copy on wider screens. */
+  imageSide?: "left" | "right";
   noImage?: boolean;
 }) {
+  const image = (
+    <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
+      {imageUrl ? (
+        <img
+          src={imageUrl}
+          alt={imageAlt || title}
+          className="h-full w-full object-cover"
+          loading="lazy"
+          width={640}
+          height={480}
+        />
+      ) : (
+        <PhotoSlot
+          tone="forest"
+          ratio="4/3"
+          caption={title}
+          className="border-0 bg-transparent shadow-none"
+        />
+      )}
+    </div>
+  );
+  const copy = (
+    <div className={align === "center" ? (bodyAlign === "right" ? "text-left" : "text-center") : ""}>
+      {body.split("\n\n").map((para, i) => (
+        <p key={i} className={i > 0 ? "mt-4 text-[var(--ink-soft)]" : "text-[var(--ink-soft)]"} style={{ lineHeight: "1.6" }}>
+          {para}
+        </p>
+      ))}
+      {ctaLabel && ctaHref && (
+        <div className={`mt-6 ${bodyAlign === "right" ? "flex md:justify-end" : ""}`}>
+          <Button href={ctaHref} variant="secondary" size="sm">
+            {ctaLabel}
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <section className={`py-16 md:py-24 ${bg ?? (surface ? "bg-[var(--surface-2)]" : "")}`}>
       <div className="container-page">
@@ -736,40 +777,8 @@ export function IntroSection({
             )}
           </div>
         ) : (
-          <div className="mt-10 grid gap-10 md:grid-cols-[1.1fr_0.9fr]">
-            <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)]">
-              {imageUrl ? (
-                <img
-                  src={imageUrl}
-                  alt={imageAlt || title}
-                  className="h-full w-full object-cover"
-                  loading="lazy"
-                  width={640}
-                  height={480}
-                />
-              ) : (
-                <PhotoSlot
-                  tone="forest"
-                  ratio="4/3"
-                  caption={title}
-                  className="border-0 bg-transparent shadow-none"
-                />
-              )}
-            </div>
-            <div className={align === "center" ? (bodyAlign === "right" ? "text-left md:text-right" : "text-center") : ""}>
-              {body.split("\n\n").map((para, i) => (
-                <p key={i} className={i > 0 ? "mt-4 text-[var(--ink-soft)]" : "text-[var(--ink-soft)]"} style={{ lineHeight: "1.6" }}>
-                  {para}
-                </p>
-              ))}
-              {ctaLabel && ctaHref && (
-                <div className={`mt-6 ${bodyAlign === "right" ? "flex md:justify-end" : ""}`}>
-                  <Button href={ctaHref} variant="secondary" size="sm">
-                    {ctaLabel}
-                  </Button>
-                </div>
-              )}
-            </div>
+          <div className={`mt-10 grid items-center gap-10 ${imageSide === "right" ? "md:grid-cols-[0.9fr_1.1fr]" : "md:grid-cols-[1.1fr_0.9fr]"}`}>
+            {imageSide === "right" ? <>{copy}{image}</> : <>{image}{copy}</>}
           </div>
         )}
       </div>

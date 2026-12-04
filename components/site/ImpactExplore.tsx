@@ -20,6 +20,7 @@ export function ImpactExplore({
   intro,
   testimonials,
   videos,
+  testimonialsCta,
   videosCta,
 }: {
   eyebrow: string;
@@ -27,6 +28,7 @@ export function ImpactExplore({
   intro?: string;
   testimonials: ExploreTestimonial[];
   videos: VideoSlide[];
+  testimonialsCta?: { href: string; label: string };
   videosCta?: { href: string; label: string };
 }) {
   return (
@@ -38,12 +40,7 @@ export function ImpactExplore({
           {/* Testimonials — every program, one voice at a time */}
           {testimonials.length > 0 && (
             <div>
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-[clamp(1.25rem,2vw,1.5rem)]">Testimonials</h3>
-                <span className="rounded-[var(--radius-full)] border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1 font-[family-name:var(--font-text)] text-[0.62rem] uppercase tracking-[0.14em] text-[var(--accent-700)]">
-                  {testimonials.length} voices
-                </span>
-              </div>
+              <h3 className="text-[clamp(1.25rem,2vw,1.5rem)]">Testimonials</h3>
               <p className="mt-2 text-[0.9rem] leading-relaxed text-[var(--muted)]">
                 Reflections from Community Empowerment &amp; Development, Global
                 Learning &amp; Exchange, and the wider FOSCOD community.
@@ -51,6 +48,7 @@ export function ImpactExplore({
               <div className="mt-5">
                 <TestimonialCarousel items={testimonials} bare />
               </div>
+              {testimonialsCta && <div className="mt-6"><Button href={testimonialsCta.href} size="md">{testimonialsCta.label}</Button></div>}
             </div>
           )}
 
@@ -65,17 +63,10 @@ export function ImpactExplore({
               <div className="mt-5">
                 <VideoSlider items={videos} />
               </div>
+              {videosCta && <div className="mt-6"><Button href={videosCta.href} variant="secondary" size="md">{videosCta.label}</Button></div>}
             </div>
           )}
         </div>
-
-        {videosCta && (
-          <div className="mt-12 text-center">
-            <Button href={videosCta.href} size="lg">
-              {videosCta.label}
-            </Button>
-          </div>
-        )}
       </div>
     </section>
   );

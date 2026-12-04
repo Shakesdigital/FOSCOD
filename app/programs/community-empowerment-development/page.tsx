@@ -1,5 +1,5 @@
 import { HeroSlider } from "@/components/site/HeroSlider";
-import { Prose, CTABand, type GridCard } from "@/components/site/blocks";
+import { Prose, CTABand, CardsCarousel, type GridCard } from "@/components/site/blocks";
 import { ImpactCarouselLoop } from "@/components/site/ImpactCarouselLoop";
 import { Section, SectionHeader } from "@/components/site/Section";
 import { Eyebrow } from "@/components/ui/Eyebrow";

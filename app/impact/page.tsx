@@ -1,5 +1,5 @@
 import { HeroSlider } from "@/components/site/HeroSlider";
-import { IntroSection } from "@/components/site/blocks";
+import { CardGrid, IntroSection } from "@/components/site/blocks";
 import { StoryCarousel } from "@/components/site/StoryCarousel";
 import { ImpactExplore } from "@/components/site/ImpactExplore";
 import { HowYouCanGetInvolved } from "@/components/home/HowYouCanGetInvolved";
@@ -12,6 +12,12 @@ import {
 } from "@/lib/content";
 import type { ImpactStory } from "@/lib/content";
 import type { GridCard } from "@/components/site/blocks";
+
+const fullImpactStorySlugs = new Set(["solar-powered-salon-naluvule", "water-is-life-lubani"]);
+
+function impactStoryHref(slug: string) {
+  return `/impact/stories/${slug}${fullImpactStorySlugs.has(slug) ? "/full" : ""}`;
+}
 
 export const revalidate = 60;
 
@@ -28,7 +34,7 @@ function toStoryCards(stories: ImpactStory[]): GridCard[] {
     return {
       title: story.title,
       excerpt,
-      href: `/impact/stories/${story.slug}/full`,
+      href: impactStoryHref(story.slug),
       tone: story.linked_program === "GLE" ? "water" : "forest",
       media: true,
       imageUrl: story.hero_image_url,
@@ -46,9 +52,7 @@ export default async function ImpactPage() {
     getInvolvementCards(),
   ]);
 
-  const cedpStories = toStoryCards(
-    stories.filter((story) => story.linked_program === "CEDP").slice(0, 9)
-  );
+  const cedpStories = toStoryCards(stories.filter((story) => story.linked_program === "CEDP").slice(0, 9));
   const gleStories = toStoryCards(
     stories.filter((story) => story.linked_program === "GLE").slice(0, 9)
   );
@@ -76,26 +80,29 @@ export default async function ImpactPage() {
       {/* 1. Hero — unchanged */}
       <HeroSlider slides={slides} />
 
-      {/* 2. Introduction — centered header, image space on the left, copy right */}
+      {/* 2. Introduction — centered heading, copy left, image right */}
       <IntroSection
         eyebrow="Evidence-led impact"
         title="The people and evidence behind the change"
         body={
-          "Every published figure has a date and source. Personal stories and quotations are published only after consent is recorded.\n\nThis page gathers the people, projects, and verified outcomes behind FOSCOD's community-led work — from the Community Empowerment and Development Program (CEDP) to Global Learning & Exchange (GLE)."
+          "Every published figure has a date and source. Personal stories and quotations are published only after consent is recorded.\n\nThis page gathers the people, projects, and verified outcomes behind FOSCOD's community-led work — from the Community Empowerment and Development Program (CEDP) to the Global Learning and Education Program."
         }
         align="center"
-        bodyAlign="right"
+        bodyAlign="left"
+        imageSide="right"
+        imageUrl="/images/gle/volunteer/who-can-volunteer.jpg"
+        imageAlt="A participant learning how to take part in a supervised FOSCOD program"
         surface
       />
 
       {/* 3. Featured community empowerment & development stories */}
       {cedpStories.length > 0 && (
-        <StoryCarousel
-          eyebrow="Community Empowerment & Development"
-          title="Featured community empowerment and development stories"
+        <CardGrid
+          eyebrow="Community Empowerment and Development Program"
+          title="Stories from community-led development"
           intro="Stories of change from across CEDP's sub-programs — each rooted in a community priority and backed by evidence and consent."
           items={cedpStories}
-          cta={{
+          more={{
             href: "/impact/stories?program=CEDP",
             label: "See all community empowerment and development stories",
           }}
@@ -105,13 +112,13 @@ export default async function ImpactPage() {
       {/* 4. Featured global learning & exchange stories */}
       {gleStories.length > 0 && (
         <StoryCarousel
-          eyebrow="Global Learning & Exchange"
-          title="Featured global learning and exchange stories"
-          intro="Field learning, research, and volunteer placements that created real community value — told by the participants and partners involved."
+          eyebrow="Featured Global Learning and Education Program"
+          title="Learning alongside local communities"
+          intro="The program brings learners together with FOSCOD and local partner organizations. Placements are locally guided and connect learning goals with community priorities through reflection, collaboration, and practical contribution."
           items={gleStories}
           cta={{
             href: "/impact/stories?program=GLE",
-            label: "See all global learning and exchange stories",
+            label: "See all global learning and education stories",
           }}
           surface
         />
@@ -119,19 +126,20 @@ export default async function ImpactPage() {
 
       {/* 5. Explore more stories — testimonials left, impact videos right */}
       <ImpactExplore
-        eyebrow="More voices and videos"
-        title="Explore more stories"
+        eyebrow="Impact stories"
+        title="Explore More Stories"
         intro="Permissioned reflections and short films from every program — community members, alumni, and partners in their own words."
         testimonials={testimonialItems}
         videos={videoItems}
-        videosCta={{ href: "/stories", label: "Watch more videos" }}
+        testimonialsCta={{ href: "/testimonials", label: "Discover More" }}
+        videosCta={{ href: "/impact/stories", label: "Watch More Videos" }}
       />
 
       {/* 6. Get involved — the global pathway cards used across the site */}
       <HowYouCanGetInvolved
         cards={involvement}
-        eyebrow="Take part"
-        title="Get involved"
+        eyebrow="How you can get involved"
+        title="Choose your next step"
         intro="Join, partner, or support — every contribution is tied to a community-defined priority with clear evidence and consent."
         surface
       />
