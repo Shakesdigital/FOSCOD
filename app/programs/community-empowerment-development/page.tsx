@@ -5,32 +5,17 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ContentCard } from "@/components/ui/ContentCard";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { pageMeta } from "@/lib/seo";
-import { getCedpAreasOfFocus, getCedpImpactCards, getCedpHeroSlides, getCedpAccomplishments, type CedpAccomplishment } from "@/lib/content";
+import { getCedpAreasOfFocus, getCedpImpactCards, getCedpHeroSlides, getCedpAccomplishments } from "@/lib/content";
 
 export const metadata = pageMeta(
   "Community Empowerment and Development Program (CEDP)",
-  "CEDP is FOSCOD's place-based development program that supports underserved communities to identify their priorities, strengthen local capacities and lead collaborative solutions in Kalagala Parish, Buikwe District."
+  "FOSCOD works with communities and local partners in Jinja and Buikwe through community empowerment and global learning programs."
 );
 
-const kalagalaCommunities = [
-  { name: "Kalagala", description: "Parish center, market access" },
-  { name: "Kyambogo", description: "Agricultural heartland" },
-  { name: "Naluvule", description: "Water spring & solar pilot site" },
-  { name: "Wabusanke", description: "Bordering Mabira Forest" },
-  { name: "Byabuku", description: "Peri-urban, forest-edge community" },
+const workRegions = [
+  { name: "Jinja", detail: "Global Learning and Education partnerships connect learners with locally led work across community development themes.", href: "/programs/community-empowerment-development/jinja" },
+  { name: "Buikwe", detail: "Community Empowerment and Development works with our local partner in Kgalagalla Parish's five communities.", href: "/programs/community-empowerment-development/buikwe" },
 ];
-
-function accomplishmentTone(areaSlug: string | null): "earth" | "water" | "forest" {
-  if (areaSlug === "clean-energy-climate-resilience") return "earth";
-  if (areaSlug === "water-sanitation-community-health") return "water";
-  return "forest";
-}
-
-function completionLabel(a: CedpAccomplishment): string {
-  if (!a.period) return "";
-  if (a.kind === "output") return `Completed ${a.period}`;
-  return a.period;
-}
 
 export default async function CedpPage() {
   const [heroSlides, areasOfFocus, impactCards, accomplishments] =
@@ -43,7 +28,6 @@ export default async function CedpPage() {
 
   const delivered = accomplishments.filter((a) => a.kind === "output");
   const continuing = accomplishments.filter((a) => a.kind === "continuing");
-  const future = accomplishments.filter((a) => a.kind === "future");
 
   // Delivered projects lead, followed by work still continuing.
   const projectCards: GridCard[] = [...delivered, ...continuing].map((a) => ({
@@ -85,7 +69,7 @@ export default async function CedpPage() {
                 CEDP is FOSCOD&apos;s place-based development program that supports underserved communities to identify their priorities, strengthen local capacities and lead collaborative solutions to development challenges.
               </p>
               <p>
-                Grounded in ethical community engagement, local leadership and environmental sustainability, the program promotes lasting improvements in community well-being and livelihoods through <strong>three integrated focus areas</strong> across <strong>Kalagala Parish&apos;s five communities</strong> in Wakisi Division, Njeru Municipality, Buikwe District: Kalagala, Kyambogo, Naluvule, Wabusanke, and Byabuku — a peri-urban zone bordering Mabira Forest where rural and municipal service-delivery gaps overlap.
+                Grounded in ethical community engagement, local leadership and environmental sustainability, the program promotes lasting improvements in community well-being and livelihoods through <strong>three integrated focus areas</strong>. In Buikwe, FOSCOD and its local partner work with communities in Kgalagalla Parish; in Jinja, the Global Learning and Education program connects learners with locally led development initiatives.
               </p>
             </Prose>
           </div>
@@ -129,53 +113,19 @@ export default async function CedpPage() {
         items={projectCards}
       />
 
-      {/* 4b. Future priorities — compact note */}
-      {future.length > 0 && (
-        <section className="bg-[var(--surface)] pb-16 md:pb-24">
-          <div className="container-page">
-            <div className="mx-auto max-w-3xl rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface-2)] p-6">
-              <h3 className="text-lg font-semibold">Future priorities (indicative)</h3>
-              <div className="mt-3 space-y-3">
-                {future.map((a) => (
-                  <p key={a.title} className="text-sm leading-relaxed text-[var(--ink-soft)]">
-                    <span className="font-medium text-[var(--ink)]">{a.title}. </span>
-                    {a.description}
-                  </p>
-                ))}
-              </div>
-              <p className="mt-4 text-xs text-[var(--muted)]">
-                FY 2027/28 priorities are indicative and subject to funding, community participation,
-                technical feasibility, partner commitments and applicable approvals.
-              </p>
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* 5. Geography — its own section, pale mint */}
       <section className="bg-[var(--surface-2)] py-16 md:py-24">
         <div className="container-page">
           <div className="mx-auto max-w-2xl text-center">
             <Eyebrow>Geography</Eyebrow>
-            <h2 className="mt-4 text-[clamp(1.7rem,3vw,2.3rem)]">Kalagala Parish: five communities, one program</h2>
+            <h2 className="mt-4 text-[clamp(1.7rem,3vw,2.3rem)]">Working alongside communities in Jinja and Buikwe</h2>
             <p className="mt-4 text-lg leading-relaxed text-[var(--ink-soft)]">
-              Click a community to explore active projects. Naluvule hosts our solar-powered water system pilot; Wabusanke and Byabuku border Mabira Forest for ecosystem restoration work.
+              Our locally led Community Empowerment and Development work and Global Learning and Education partnerships respond to priorities identified with communities and local organizations.
             </p>
           </div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {kalagalaCommunities.map((c) => (
-              <div
-                key={c.name}
-                className="relative group rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-6 transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]"
-              >
-                <h3 className="text-lg font-semibold">{c.name}</h3>
-                <p className="mt-1 text-sm text-[var(--muted)]">{c.description}</p>
-                <div className="mt-4 pt-4 border-t border-[var(--border)]">
-                  <a href={`/projects?community=${c.name.toLowerCase()}`} className="text-sm font-medium text-[var(--accent-700)] hover:underline">
-                    View projects →
-                  </a>
-                </div>
-              </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {workRegions.map((region) => (
+              <ContentCard key={region.name} title={region.name} excerpt={region.detail} href={region.href} ctaLabel={`Explore work in ${region.name}`} tone="forest" asLink />
             ))}
           </div>
         </div>
@@ -208,7 +158,7 @@ export default async function CedpPage() {
           actions={[
             { href: "/partners", label: "Partner with us" },
             { href: "/donate", label: "Donate to a project", variant: "secondary" },
-            { href: "/projects", label: "Explore projects", variant: "ghost" },
+            { href: "/opportunities", label: "Explore projects", variant: "ghost" },
           ]}
           tightBottom
         />
