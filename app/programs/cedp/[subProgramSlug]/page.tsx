@@ -91,7 +91,9 @@ export default async function SubProgramPage({ params }: { params: Promise<{ sub
   const subProgram = allSubPrograms.find((sp) => sp.slug === subProgramSlug);
   if (!subProgram) notFound();
 
-  const linkedProjects = allProjects.filter((project) => project.sub_program_ids?.includes(subProgram.id));
+  const linkedProjects = allProjects.filter(
+    (project) => Boolean(subProgram.id && project.sub_program_ids?.includes(subProgram.id))
+  );
   const relatedProjects = linkedProjects.length > 0
     ? linkedProjects
     : allProjects.filter((project) => (fallbackProjectSlugsBySubProgram[subProgramSlug] ?? []).includes(project.slug));

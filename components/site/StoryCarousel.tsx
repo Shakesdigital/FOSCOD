@@ -7,13 +7,13 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { GridCard } from "@/components/site/blocks";
 
 /** Number of cards visible at once, driven by viewport width. */
-function usePerView() {
+function usePerView(maxCardsPerView: number) {
   const [perView, setPerView] = useState(3);
 
   useEffect(() => {
     const compute = () => {
       const width = window.innerWidth;
-      setPerView(width >= 1024 ? 3 : width >= 640 ? 2 : 1);
+      setPerView(Math.min(maxCardsPerView, width >= 1024 ? 3 : width >= 640 ? 2 : 1));
     };
     compute();
     window.addEventListener("resize", compute);
@@ -36,6 +36,7 @@ export function StoryCarousel({
   surface = false,
   bg,
   interval = 7000,
+  maxCardsPerView = 3,
 }: {
   eyebrow: string;
   title: string;
@@ -46,9 +47,11 @@ export function StoryCarousel({
   /** full Tailwind background class — overrides surface */
   bg?: string;
   interval?: number;
+  /** Maximum simultaneous cards; set to one for a single-card story slider. */
+  maxCardsPerView?: number;
 }) {
   const count = items.length;
-  const perView = usePerView();
+  const perView = usePerView(maxCardsPerView);
   const looping = count > perView;
   const [index, setIndex] = useState(count);
   const [animate, setAnimate] = useState(true);

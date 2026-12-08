@@ -1,5 +1,5 @@
 import { HeroSlider } from "@/components/site/HeroSlider";
-import { CardGrid, IntroSection } from "@/components/site/blocks";
+import { IntroSection } from "@/components/site/blocks";
 import { StoryCarousel } from "@/components/site/StoryCarousel";
 import { ImpactExplore } from "@/components/site/ImpactExplore";
 import { HowYouCanGetInvolved } from "@/components/home/HowYouCanGetInvolved";
@@ -50,6 +50,11 @@ export default async function ImpactPage() {
     getImpactVideos(),
     getInvolvementCards(),
   ]);
+  const impactSlides = slides.map((slide) =>
+    slide.cta?.label.trim().toLowerCase() === "read more"
+      ? { ...slide, cta: { ...slide.cta, href: "/impact/stories" } }
+      : slide
+  );
 
   const cedpStories = toStoryCards(stories.filter((story) => story.linked_program === "CEDP").slice(0, 9));
   const gleStories = toStoryCards(
@@ -77,7 +82,7 @@ export default async function ImpactPage() {
   return (
     <>
       {/* 1. Hero — unchanged */}
-      <HeroSlider slides={slides} />
+      <HeroSlider slides={impactSlides} />
 
       {/* 2. Introduction — centered heading, copy left, image right */}
       <IntroSection
@@ -96,13 +101,14 @@ export default async function ImpactPage() {
 
       {/* 3. Featured community empowerment & development stories */}
       {cedpStories.length > 0 && (
-        <CardGrid
+        <StoryCarousel
           eyebrow="Community Empowerment and Development Program"
           title="Stories from community-led development"
           intro="Stories of change from across CEDP's sub-programs — each rooted in a community priority and backed by evidence and consent."
           items={cedpStories}
-          more={{
-            href: "/impact/stories?program=CEDP",
+          maxCardsPerView={1}
+          cta={{
+            href: "/impact/stories",
             label: "See all community empowerment and development stories",
           }}
         />
@@ -116,7 +122,7 @@ export default async function ImpactPage() {
           intro="The program brings learners together with FOSCOD and local partner organizations. Placements are locally guided and connect learning goals with community priorities through reflection, collaboration, and practical contribution."
           items={gleStories}
           cta={{
-            href: "/impact/stories?program=GLE",
+            href: "/impact/stories",
             label: "See all global learning and education stories",
           }}
           surface

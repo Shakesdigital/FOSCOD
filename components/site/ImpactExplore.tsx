@@ -36,34 +36,34 @@ export function ImpactExplore({
       <div className="container-page">
         <SectionHeader eyebrow={eyebrow} title={title} intro={intro} align="center" />
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+        <div className="mt-12 grid items-stretch gap-12 lg:grid-cols-2 lg:gap-10">
           {/* Testimonials — every program, one voice at a time */}
           {testimonials.length > 0 && (
-            <div>
+            <div className="flex h-full flex-col">
               <h3 className="text-[clamp(1.25rem,2vw,1.5rem)]">Testimonials</h3>
               <p className="mt-2 text-[0.9rem] leading-relaxed text-[var(--muted)]">
                 Reflections from Community Empowerment &amp; Development, Global
                 Learning &amp; Exchange, and the wider FOSCOD community.
               </p>
-              <div className="mt-5">
+              <div className="mt-5 flex min-h-[460px] w-full flex-1 items-center">
                 <TestimonialCarousel items={testimonials} bare />
               </div>
-              {testimonialsCta && <div className="mt-6"><Button href={testimonialsCta.href} size="md">{testimonialsCta.label}</Button></div>}
+              {testimonialsCta && <div className="mt-auto pt-6"><Button href={testimonialsCta.href} size="md">{testimonialsCta.label}</Button></div>}
             </div>
           )}
 
           {/* Impact videos — a clickable playlist */}
           {videos.length > 0 && (
-            <div>
+            <div className="flex h-full flex-col">
               <h3 className="text-[clamp(1.25rem,2vw,1.5rem)]">Impact videos</h3>
               <p className="mt-2 text-[0.9rem] leading-relaxed text-[var(--muted)]">
                 Short films from the field. Tap a thumbnail to switch films, then
                 press play.
               </p>
-              <div className="mt-5">
+              <div className="mt-5 flex min-h-[460px] w-full flex-1 items-center">
                 <VideoSlider items={videos} />
               </div>
-              {videosCta && <div className="mt-6"><Button href={videosCta.href} variant="secondary" size="md">{videosCta.label}</Button></div>}
+              {videosCta && <div className="mt-auto pt-6"><Button href={videosCta.href} variant="secondary" size="md">{videosCta.label}</Button></div>}
             </div>
           )}
         </div>
