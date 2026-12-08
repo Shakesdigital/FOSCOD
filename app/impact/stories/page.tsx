@@ -4,7 +4,7 @@ import { ImpactStoryGrid } from "@/components/site/ImpactStoryGrid";
 import { pageMeta } from "@/lib/seo";
 import {
   getHeroSlides,
-  getImpactStories,
+  getImpactStoryArchive,
   getCedpAreasOfFocus,
   getGleDevelopmentSectors,
   getSubPrograms,
@@ -21,7 +21,7 @@ export const metadata = pageMeta(
 export default async function ImpactStoriesPage() {
   const [slides, stories, cedpAreas, gleSectors, subPrograms, projects] = await Promise.all([
     getHeroSlides("impact-stories"),
-    getImpactStories(100),
+    getImpactStoryArchive(),
     getCedpAreasOfFocus(),
     getGleDevelopmentSectors(),
     getSubPrograms(),

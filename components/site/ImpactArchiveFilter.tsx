@@ -4,31 +4,35 @@ import { useMemo, useState } from "react";
 import type { CedpAreaOfFocus, GleDevelopmentSector, ProjectListItem } from "@/lib/content";
 
 export type ArchiveFilterValue = {
-  program: "ALL" | "CEDP" | "GLE";
+  program: "ALL" | "CEDP" | "GLE" | "ORG";
   cedpArea: string;
   gleSector: string;
   project: string;
+  year: string;
 };
 
 export function ImpactArchiveFilter({
   cedpAreas,
   gleSectors,
   projects,
+  years,
   onChange,
 }: {
   cedpAreas: CedpAreaOfFocus[];
   gleSectors: GleDevelopmentSector[];
   projects: ProjectListItem[];
+  years: string[];
   onChange?: (value: ArchiveFilterValue) => void;
 }) {
   const [program, setProgram] = useState<ArchiveFilterValue["program"]>("ALL");
   const [cedpArea, setCedpArea] = useState("");
   const [gleSector, setGleSector] = useState("");
   const [project, setProject] = useState("");
+  const [year, setYear] = useState("");
 
   const value: ArchiveFilterValue = useMemo(
-    () => ({ program, cedpArea, gleSector, project }),
-    [program, cedpArea, gleSector, project],
+    () => ({ program, cedpArea, gleSector, project, year }),
+    [program, cedpArea, gleSector, project, year],
   );
 
   // Notify parent of filter changes
@@ -47,9 +51,10 @@ export function ImpactArchiveFilter({
     setCedpArea("");
     setGleSector("");
     setProject("");
+    setYear("");
   };
 
-  const activeFiltersCount = [cedpArea, gleSector, project].filter(Boolean).length;
+  const activeFiltersCount = [cedpArea, gleSector, project, year].filter(Boolean).length;
   const hasActiveFilters = program !== "ALL" || activeFiltersCount > 0;
 
   return (
@@ -93,6 +98,13 @@ export function ImpactArchiveFilter({
             }
           >
             GLE
+          </button>
+          <button
+            type="button"
+            onClick={() => handleProgramChange("ORG")}
+            className={program === "ORG" ? "rounded-[var(--radius-full)] bg-[var(--accent-600)] px-3 py-1.5 text-sm font-medium text-[var(--accent-fg)]" : "rounded-[var(--radius-full)] border border-[var(--border-strong)] px-3 py-1.5 text-sm font-medium text-[var(--ink)] hover:bg-[var(--surface-2)]"}
+          >
+            Setup
           </button>
         </div>
 
@@ -157,6 +169,16 @@ export function ImpactArchiveFilter({
                   {p.title}
                 </option>
               ))}
+            </select>
+          </div>
+        )}
+
+        {years.length > 0 && (
+          <div className="mt-6 w-full max-w-sm border-t border-[var(--border)] pt-4">
+            <label className="block text-xs font-medium uppercase tracking-wider text-[var(--ink-soft)]" htmlFor="impact-year-filter">Year</label>
+            <select id="impact-year-filter" value={year} onChange={(e) => setYear(e.target.value)} className="mt-2 w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm">
+              <option value="">All years</option>
+              {years.map((value) => <option key={value} value={value}>{value}</option>)}
             </select>
           </div>
         )}

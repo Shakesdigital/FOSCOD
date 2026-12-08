@@ -13,10 +13,9 @@ import {
 import type { ImpactStory } from "@/lib/content";
 import type { GridCard } from "@/components/site/blocks";
 
-const fullImpactStorySlugs = new Set(["solar-powered-salon-naluvule", "water-is-life-lubani"]);
-
 function impactStoryHref(slug: string) {
-  return `/impact/stories/${slug}${fullImpactStorySlugs.has(slug) ? "/full" : ""}`;
+  void slug;
+  return "/impact/stories";
 }
 
 export const revalidate = 60;
@@ -132,7 +131,7 @@ export default async function ImpactPage() {
         testimonials={testimonialItems}
         videos={videoItems}
         testimonialsCta={{ href: "/testimonials", label: "Discover More" }}
-        videosCta={{ href: "/impact/stories", label: "Watch More Videos" }}
+        videosCta={{ href: "/testimonials/videos", label: "Watch More Videos" }}
       />
 
       {/* 6. Get involved — the global pathway cards used across the site */}

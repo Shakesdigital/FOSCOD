@@ -77,6 +77,7 @@ export type Testimonial = {
   photo_url?: string | null;
   linked_program?: "CEDP" | "GLE" | "ORG" | null;
   linked_project_id?: string | null;
+  created_at?: string;
 };
 
 export type Partner = { name: string; type: string; logo_url?: string; logo_alt?: string; website?: string };
@@ -570,7 +571,7 @@ export async function getAllTestimonials(): Promise<Testimonial[]> {
     const supabase = await createClient();
     const { data } = (await supabase
       ?.from("testimonials")
-      .select("name,quote,cohort,program,photo_url,linked_program,linked_project_id")
+      .select("name,quote,cohort,program,photo_url,linked_program,linked_project_id,created_at")
       .eq("status", "published")
       .order("order_column", { ascending: true })) ?? { data: null };
     if (data && data.length) {
@@ -582,6 +583,7 @@ export async function getAllTestimonials(): Promise<Testimonial[]> {
         photo_url: t.photo_url ?? null,
         linked_program: t.linked_program ?? null,
         linked_project_id: t.linked_project_id ?? null,
+        created_at: t.created_at ?? undefined,
       }));
     }
   }
@@ -729,6 +731,8 @@ export type ImpactCard = {
   tone?: "earth" | "water" | "forest";
   ctaLabel?: string;
   icon?: string;
+  publishedAt?: string;
+  theme?: string;
 };
 
 const team: TeamMember[] = [
@@ -791,16 +795,16 @@ export async function getTeam(category?: string): Promise<TeamMember[]> {
   return category ? team.filter((t) => t.category === category) : team;
 }
 
-async function getStoryCards(category: string, fallback: ImpactCard[]): Promise<ImpactCard[]> {
+async function getStoryCards(category: string, fallback: ImpactCard[], limit = 3): Promise<ImpactCard[]> {
   if (isSupabaseConfigured()) {
     const supabase = await createClient();
     const { data } = (await supabase
       ?.from("stories")
-      .select("slug,title,excerpt,video_url,featured_image_url,featured_image_alt")
+      .select("slug,title,excerpt,video_url,featured_image_url,featured_image_alt,published_at,theme")
       .eq("status", "published")
       .eq("category", category)
       .order("published_at", { ascending: false })
-      .limit(3)) ?? { data: null };
+      .limit(limit)) ?? { data: null };
     if (data && data.length) {
       return data.map((s) => ({
         title: s.title,
@@ -810,6 +814,8 @@ async function getStoryCards(category: string, fallback: ImpactCard[]): Promise<
         videoUrl: s.video_url ?? undefined,
         imageUrl: s.featured_image_url ?? undefined,
         imageAlt: s.featured_image_alt ?? undefined,
+        publishedAt: s.published_at ?? undefined,
+        theme: s.theme ?? undefined,
       }));
     }
   }
@@ -822,6 +828,11 @@ export async function getImpactStoryCards(): Promise<ImpactCard[]> {
 
 export async function getImpactVideos(): Promise<ImpactCard[]> {
   return getStoryCards("Impact Video", impactVideos);
+}
+
+/** Fetch the full published video archive. */
+export async function getAllImpactVideos(): Promise<ImpactCard[]> {
+  return getStoryCards("Impact Video", impactVideos, 500);
 }
 
 export async function getCommunityExperiences(): Promise<ImpactCard[]> {
@@ -1131,6 +1142,14 @@ const heroSlides: Record<string, HeroSlide[]> = {
       cta: { href: "/testimonials?program=CEDP", label: "Browse CEDP" },
       cta2: { href: "/testimonials?program=GLE", label: "Browse GLE" },
       tone: "forest",
+    },
+  ],
+  "testimonials-videos": [
+    {
+      eyebrow: "Stories on screen",
+      title: "Community voices, in their own words",
+      intro: "Watch FOSCOD community, learner, volunteer, and partner stories from Setup, CEDP, and GLE.",
+      tone: "water",
     },
   ],
   "health-wellbeing": [

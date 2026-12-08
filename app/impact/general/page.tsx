@@ -50,7 +50,7 @@ export default async function GeneralImpactPage() {
   const cdCardItems: GridCard[] = (page.cdStoryCards || []).map((c) => ({
     title: c.title,
     excerpt: c.excerpt || c.verifiedOutcome,
-    href: c.href,
+    href: "/impact/stories?program=CEDP",
     tone: page.tone,
     imageUrl: c.imageUrl,
     imageAlt: c.imageAlt || c.title,
@@ -61,7 +61,7 @@ export default async function GeneralImpactPage() {
   const gleCardItems: GridCard[] = (page.gleStoryCards || []).map((c) => ({
     title: c.title,
     excerpt: c.excerpt || c.verifiedOutcome,
-    href: c.href,
+    href: "/impact/stories?program=GLE",
     tone: page.tone,
     imageUrl: c.imageUrl,
     imageAlt: c.imageAlt || c.title,
@@ -127,7 +127,7 @@ export default async function GeneralImpactPage() {
               {page.exploreTestimonials && page.exploreTestimonials.length > 0 && (
                 <TestimonialCarousel
                   items={page.exploreTestimonials}
-                  cta={page.exploreTestimonialsCta || { href: "/impact/stories", label: "Discover more stories" }}
+                  cta={{ ...(page.exploreTestimonialsCta || { label: "Discover more stories" }), href: "/testimonials" }}
                   surface={false}
                 />
               )}
@@ -146,7 +146,7 @@ export default async function GeneralImpactPage() {
                   {page.exploreVideosCta && (
                     <div className="mt-8 text-center">
                       <a
-                        href={page.exploreVideosCta.href}
+                        href="/testimonials/videos"
                         className="inline-flex items-center gap-1.5 text-[0.9rem] font-medium text-[var(--accent-700)] transition-colors hover:underline"
                       >
                         {page.exploreVideosCta.label} →

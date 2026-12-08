@@ -68,7 +68,7 @@ export default async function CedpPage() {
       imageUrl: card.imageUrl,
       imageAlt: card.imageAlt,
       verifiedOutcome: card.verifiedOutcome,
-      href: card.href || "/impact/stories?program=CEDP",
+      href: "/impact/stories?program=CEDP",
       ctaLabel: card.ctaLabel || "Read more",
     }));
 

@@ -34,16 +34,17 @@ export function ImpactStoryGrid({
   // Read initial filter state from URL query params (safe for SSR)
   const getInitialFilter = (): ArchiveFilterValue => {
     try {
-      if (typeof window === "undefined") return { program: "ALL", cedpArea: "", gleSector: "", project: "" };
+      if (typeof window === "undefined") return { program: "ALL", cedpArea: "", gleSector: "", project: "", year: "" };
       const params = new URLSearchParams(window.location.search);
       return {
-        program: (params.get("program") as ArchiveFilterValue["program"]) || "ALL",
+        program: ((params.get("program") === "SETUP" ? "ORG" : params.get("program")) as ArchiveFilterValue["program"]) || "ALL",
         cedpArea: params.get("area") || "",
         gleSector: params.get("sector") || "",
         project: params.get("project") || "",
+        year: params.get("year") || "",
       };
     } catch {
-      return { program: "ALL", cedpArea: "", gleSector: "", project: "" };
+      return { program: "ALL", cedpArea: "", gleSector: "", project: "", year: "" };
     }
   };
 
@@ -62,6 +63,7 @@ export function ImpactStoryGrid({
     if (next.cedpArea) params.set("area", next.cedpArea);
     if (next.gleSector) params.set("sector", next.gleSector);
     if (next.project) params.set("project", next.project);
+    if (next.year) params.set("year", next.year);
 
     const query = params.toString();
     const url = window.location.pathname + (query ? `?${query}` : "");
@@ -95,9 +97,12 @@ export function ImpactStoryGrid({
       if (filter.project) {
         if (story.linked_project_id !== filter.project) return false;
       }
+      if (filter.year && (!story.published_at || new Date(story.published_at).getFullYear().toString() !== filter.year)) return false;
       return true;
     });
   }, [allStories, filter, subPrograms, gleSectors]);
+
+  const years = Array.from(new Set(allStories.map((story) => story.published_at ? new Date(story.published_at).getFullYear().toString() : "").filter(Boolean))).sort((a, b) => Number(b) - Number(a));
 
   // Pagination
   const totalPages = Math.ceil(visibleStories.length / STORIES_PER_PAGE) || 1;
@@ -134,6 +139,7 @@ export function ImpactStoryGrid({
               cedpAreas={cedpAreas}
               gleSectors={gleSectors}
               projects={projects}
+              years={years}
               onChange={handleFilterChange}
             />
           </aside>

@@ -6,52 +6,48 @@ import {
   getHeroSlides,
   getAllTestimonials,
   getAllProjects,
+  getGleDevelopmentSectors,
 } from "@/lib/content";
 
 export const revalidate = 60;
 
 export const metadata = pageMeta(
-  "Testimonials archive",
-  "Permissioned testimonials from interns, volunteers, alumni, and community members across FOSCOD's CEDP and GLE programs."
+  "Written testimonials archive",
+  "Permissioned written testimonials from interns, volunteers, alumni, and community members across FOSCOD's CEDP and GLE programs."
 );
 
 export default async function TestimonialsPage() {
-  const [slides, testimonials, projects] = await Promise.all([
+  const [slides, testimonials, projects, sectors] = await Promise.all([
     getHeroSlides("testimonials"),
     getAllTestimonials(),
     getAllProjects(),
+    getGleDevelopmentSectors(),
   ]);
 
   return (
     <>
-      {/* 1. Hero */}
       <HeroSlider slides={slides} />
-
-      {/* 2. Intro — centered heading, balanced text */}
       <IntroSection
-        eyebrow="In their own words"
-        title="Permissioned testimonials from participants and communities"
-        body="Reflections from interns, volunteers, alumni, and community members across CEDP and GLE — published with consent. Use the filter sidebar to explore by program and project."
+        eyebrow="Written testimonials"
+        title="In their own words"
+        body="Read reflections from participants, alumni, community members, and local partners. Filter by program, GLE development sector, or year to find experiences relevant to you."
         align="center"
         noImage
         surface
       />
-
-      {/* 3. Filterable testimonial grid */}
       <TestimonialArchiveGrid
         allTestimonials={testimonials}
         projects={projects}
+        sectors={sectors}
       />
-
-      {/* 4. Closing CTA */}
       <section className="bg-[var(--surface-2)] py-14 md:py-20">
         <div className="container-page">
           <CTABand
             title="Share your experience"
-            body="Have you been part of a FOSCOD project or program? We'd love to hear from you — your consented story could appear in our testimonial archive."
+            body="Have you been part of a FOSCOD project or program? Share your experience with us."
             actions={[
               { href: "/alumni", label: "Submit a testimonial" },
-              { href: "/programs/global-learning-exchange", label: "Join a project", variant: "secondary" },
+              { href: "/testimonials/videos", label: "Explore testimonial videos", variant: "secondary" },
             ]}
             tightBottom
           />
