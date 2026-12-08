@@ -213,8 +213,9 @@ export default async function InternshipPage() {
           title={c.voices.title}
           intro={c.voices.intro}
           items={voiceItems}
-          cta={c.voices.cta}
+          cta={{ href: "/testimonials", label: "Browse all written testimonials" }}
           video={c.voices.video}
+          videoCta={{ href: "/testimonials/videos", label: "Browse all testimonial videos" }}
           videoSide="left"
         />
       </div>

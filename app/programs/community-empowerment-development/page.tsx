@@ -172,6 +172,7 @@ export default async function CedpPage() {
         title="Impact cards from community-led work"
         intro="Verified outcomes from projects across clean energy, water, and livelihoods — each reflecting the priorities communities set for themselves."
         items={impactCarouselCards}
+        cta={{ href: "/impact/stories", label: "Read more impact" }}
       />
 
       <HowYouCanGetInvolved

@@ -18,6 +18,7 @@ export function ImpactCarouselLoop({
   intro,
   surface = false,
   interval = 7500,
+  cta,
 }: {
   items: ProjectImpactCard[];
   eyebrow?: string;
@@ -25,6 +26,7 @@ export function ImpactCarouselLoop({
   intro?: string;
   surface?: boolean;
   interval?: number;
+  cta?: { href: string; label: string };
 }) {
   const count = items.length;
   const [index, setIndex] = useState(0);
@@ -166,6 +168,13 @@ export function ImpactCarouselLoop({
             </div>
           )}
         </div>
+        {cta && (
+          <div className="mt-8 text-center">
+            <Button href={cta.href} variant="primary">
+              {cta.label}
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );

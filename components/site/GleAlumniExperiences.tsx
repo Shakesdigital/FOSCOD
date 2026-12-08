@@ -19,6 +19,7 @@ export function GleAlumniExperiences({
   items,
   cta,
   video,
+  videoCta,
   videoSide = "left",
 }: {
   eyebrow?: string;
@@ -27,6 +28,7 @@ export function GleAlumniExperiences({
   items: { quote: string; name: string; program?: string; cohort?: string; photoUrl?: string }[];
   cta?: { href: string; label: string };
   video?: { url: string; title: string; caption?: string; thumbnailUrl?: string };
+  videoCta?: { href: string; label: string };
   videoSide?: "left" | "right";
 }) {
   const [index, setIndex] = useState(0);
@@ -80,6 +82,16 @@ export function GleAlumniExperiences({
               title={video?.title}
               caption={video?.caption}
             />
+            {videoCta && (
+              <div className="mt-4">
+                <Link
+                  href={videoCta.href}
+                  className="inline-flex items-center gap-1.5 text-[0.9rem] font-medium text-[var(--accent-700)] transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-700)]"
+                >
+                  {videoCta.label} →
+                </Link>
+              </div>
+            )}
           </div>
 
           {/* Fading testimonial slider — right */}
