@@ -8,10 +8,8 @@ import type { ProjectImpactCard } from "@/lib/content";
 
 const tones = ["forest", "water", "earth"] as const;
 
-/** ImpactCarouselLoop — looping infinite carousel of impact cards.
- *  Each card has an image, title, excerpt, verified outcome, and a CTA button
- *  routing to a full impact story page. Autoplays, paused on hover/focus,
- *  with prev/next arrows and dot indicators. */
+/** ImpactCarouselLoop — looping slider with up to three cards visible at once.
+ *  Autoplays, pauses on hover/focus, and supports touch swipes and arrows. */
 
 export function ImpactCarouselLoop({
   items,
@@ -30,6 +28,10 @@ export function ImpactCarouselLoop({
 }) {
   const count = items.length;
   const [index, setIndex] = useState(0);
+  const visibleItems = Array.from(
+    { length: Math.min(3, count) },
+    (_, offset) => items[(index + offset) % count]
+  );
   const [paused, setPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
@@ -103,21 +105,15 @@ export function ImpactCarouselLoop({
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          <div
-            className="flex transition-transform duration-500 ease-out"
-            style={{ transform: `translateX(-${index * 100}%)` }}
-          >
-            {items.map((card, i) => (
-              <div
-                key={card.title + i}
-                className="w-full shrink-0"
-                aria-hidden={i !== index}
-              >
-                <div className="mx-auto max-w-2xl">
-                  <div className="flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] transition-all duration-200">
+          <ul className="grid gap-6 md:grid-cols-3">
+            {visibleItems.map((card, offset) => {
+              const itemIndex = (index + offset) % count;
+              return (
+                <li key={`${card.title}-${itemIndex}`} className="group h-full">
+                  <div className="flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]">
                     <div className="relative">
                       <PhotoSlot
-                        tone={tones[i % 3]}
+                        tone={tones[itemIndex % 3]}
                         ratio="16/9"
                         caption={card.title}
                         imageUrl={card.imageUrl}
@@ -148,10 +144,10 @@ export function ImpactCarouselLoop({
                       )}
                     </div>
                   </div>
-                </div>
-              </div>
-            ))}
-          </div>
+                </li>
+              );
+            })}
+          </ul>
 
           {count > 1 && (
             <div className="mt-8 flex items-center justify-center gap-2.5">

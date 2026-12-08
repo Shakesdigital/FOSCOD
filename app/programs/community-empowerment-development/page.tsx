@@ -26,22 +26,6 @@ const getInvolvedCards: InvolvementCard[] = [
   { title: "Donate to a project", body: "Enquire about supporting a current CEDP project. FOSCOD will confirm its scope and approved giving route.", href: "/donate?project=Community%20Empowerment%20and%20Development", ctaLabel: "Support a CEDP project", icon: "donate" },
 ];
 
-const impactStoryByProject: Record<string, string> = {
-  "renewable-energy": "biochar-from-water-hyacinth",
-  wash: "water-is-life-lubani",
-  "greening-kalagala": "greening-kalagala-regeneration",
-  "sustainable-livelihood-green-enterprises": "solar-powered-salon-naluvule",
-};
-
-const fullImpactStorySlugs = new Set([
-  "solar-powered-salon-naluvule",
-  "water-is-life-lubani",
-]);
-
-function impactStoryHref(slug: string): string {
-  return `/impact/stories/${slug}${fullImpactStorySlugs.has(slug) ? "/full" : ""}`;
-}
-
 function accomplishmentTone(areaSlug: string | null): "earth" | "water" | "forest" {
   if (areaSlug === "clean-energy-climate-resilience") return "earth";
   if (areaSlug === "water-sanitation-community-health") return "water";
@@ -78,18 +62,15 @@ export default async function CedpPage() {
     meta: completionLabel(a),
   }));
 
-  const impactCarouselCards: ProjectImpactCard[] = impactCards.map((card) => {
-    const storySlug = card.storySlug || impactStoryByProject[card.projectSlug || ""];
-    return {
+  const impactCarouselCards: ProjectImpactCard[] = impactCards.map((card) => ({
       title: card.title,
       excerpt: card.excerpt,
       imageUrl: card.imageUrl,
       imageAlt: card.imageAlt,
       verifiedOutcome: card.verifiedOutcome,
-      href: storySlug ? impactStoryHref(storySlug) : "/impact/stories?program=CEDP",
-      ctaLabel: "Read more",
-    };
-  });
+      href: card.href || "/impact/stories?program=CEDP",
+      ctaLabel: card.ctaLabel || "Read more",
+    }));
 
   return (
     <>
@@ -165,8 +146,8 @@ export default async function CedpPage() {
         items={projectCards}
       />
 
-      {/* 5. Geography — its own section, pale mint */}
-      <section className="bg-[var(--surface-2)] py-16 md:py-24">
+      {/* 5. Geography — white, alternating with the evidence section */}
+      <section className="bg-[var(--surface)] py-16 md:py-24">
         <div className="container-page">
           <div className="mx-auto max-w-2xl text-center">
             <Eyebrow>Geography</Eyebrow>
@@ -184,7 +165,7 @@ export default async function CedpPage() {
         </div>
       </section>
 
-      {/* 6. CEDP Impact — white, one-row, touch-friendly looping carousel */}
+      {/* 6. CEDP impact — mint, three cards per slide with touch navigation */}
       <ImpactCarouselLoop
         surface
         eyebrow="CEDP impact"
@@ -198,10 +179,9 @@ export default async function CedpPage() {
         eyebrow="How you can get involved"
         title="Support community-led development"
         intro="Volunteer, learn through an internship, partner with local organizations, or support a CEDP project."
-        surface
       />
 
-      {/* 7. Support community-led development — teal/mint brand surface */}
+      {/* 7. Support community-led development — mint, alternating after involvement */}
       <section className="bg-[var(--surface-2)]">
         <CTABand
           title="Support community-led development"

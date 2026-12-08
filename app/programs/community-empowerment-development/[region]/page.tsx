@@ -76,12 +76,12 @@ export default async function CedpRegionPage({ params }: { params: Promise<{ reg
         <div className="mx-auto max-w-2xl text-center"><Eyebrow>Our community</Eyebrow><h2 className="mt-4 text-[clamp(1.7rem,3vw,2.3rem)]">Kgalagalla Parish's five communities</h2><p className="mt-4 text-lg text-[var(--ink-soft)]">Community engagement and project priorities are developed with people in each of these communities.</p></div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{["Kgalagalla", "Changoko", "Nalovule", "Ausanke", "Viaroko"].map((name) => <ContentCard key={name} title={name} excerpt="Part of FOSCOD's community empowerment focus in Kgalagalla Parish." href={`/opportunities?project=${encodeURIComponent(name)}`} ctaLabel="Explore opportunities" tone="water" />)}</div>
       </Section>}
-      <Section>
+      <Section surface={slug === "buikwe"}>
         <SectionHeader eyebrow="Impact" title={`Stories from ${region.name}`} intro={`Read the existing ${region.name} stories and impact evidence from FOSCOD's ${region.impactType === "gle" ? "Global Learning and Education" : "Community Empowerment and Development"} work.`} />
         {impactCards.length > 0 ? <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{impactCards.map((card) => <li key={card.title} className="h-full"><ContentCard title={card.title} excerpt={card.excerpt || card.verifiedOutcome} href={card.href} ctaLabel={card.ctaLabel || "Read the impact story"} imageUrl={card.imageUrl} imageAlt={card.imageAlt || card.title} tone={card.tone || "forest"} kicker={card.verifiedOutcome} asLink={Boolean(card.href)} /></li>)}</ul> : <p className="mt-8 text-center text-[var(--muted)]">Impact stories are being prepared for this area.</p>}
         <p className="mt-8 text-center"><a className="font-medium text-[var(--accent-700)] hover:underline" href={`/impact/general/${region.impactPage}`}>{region.impactCta} →</a></p>
       </Section>
-      <HowYouCanGetInvolved cards={cards} eyebrow="How you can get involved" title={`Work with communities in ${region.name}`} intro="Choose a practical way to contribute to locally led development." surface />
+      <HowYouCanGetInvolved cards={cards} eyebrow="How you can get involved" title={`Work with communities in ${region.name}`} intro="Choose a practical way to contribute to locally led development." surface={slug !== "buikwe"} />
     </>
   );
 }
