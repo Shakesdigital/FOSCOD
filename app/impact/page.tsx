@@ -51,9 +51,7 @@ export default async function ImpactPage() {
     getInvolvementCards(),
   ]);
   const impactSlides = slides.map((slide) =>
-    slide.cta?.label.trim().toLowerCase() === "read more"
-      ? { ...slide, cta: { ...slide.cta, href: "/impact/stories" } }
-      : slide
+    slide.cta ? { ...slide, cta: { ...slide.cta, href: "/impact/stories" } } : slide
   );
 
   const cedpStories = toStoryCards(stories.filter((story) => story.linked_program === "CEDP").slice(0, 9));
