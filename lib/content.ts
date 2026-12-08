@@ -59,6 +59,9 @@ export type ProjectListItem = {
   location: string;
   linked_program?: "CEDP" | "GLE" | "ORG" | null;
   featured_image_url?: string | null;
+  featured_image_alt?: string | null;
+  excerpt?: string | null;
+  sub_program_ids?: string[];
 };
 
 export type ImpactMetric = {
@@ -521,7 +524,7 @@ export async function getAllProjects(): Promise<ProjectListItem[]> {
     const supabase = await createClient();
     const { data } = (await supabase
       ?.from("projects")
-      .select("id,slug,title,theme,location,linked_program,featured_image_url")
+      .select("id,slug,title,theme,location,linked_program,featured_image_url,featured_image_alt,excerpt,sub_program_ids")
       .eq("status", "published")
       .order("order_column", { ascending: true })) ?? { data: null };
     if (data && data.length) {
@@ -533,6 +536,9 @@ export async function getAllProjects(): Promise<ProjectListItem[]> {
         location: p.location ?? "",
         linked_program: p.linked_program ?? null,
         featured_image_url: p.featured_image_url ?? null,
+        featured_image_alt: p.featured_image_alt ?? null,
+        excerpt: p.excerpt ?? null,
+        sub_program_ids: p.sub_program_ids ?? [],
       }));
     }
   }

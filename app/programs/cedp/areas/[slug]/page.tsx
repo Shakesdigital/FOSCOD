@@ -1,8 +1,7 @@
 import { HeroSlider } from "@/components/site/HeroSlider";
-import { CardGrid, Prose, SplitSection } from "@/components/site/blocks";
+import { CardGrid, CardsCarousel, Prose, SplitSection } from "@/components/site/blocks";
 import { HowYouCanGetInvolved } from "@/components/home/HowYouCanGetInvolved";
 import { Section, SectionHeader } from "@/components/site/Section";
-import { ContentCard } from "@/components/ui/ContentCard";
 import { pageMeta } from "@/lib/seo";
 import {
   getCedpArea,
@@ -56,7 +55,9 @@ export default async function CedpAreaPage({ params }: { params: Promise<{ slug:
       title: area.title,
       intro: area.description,
       cta: area.heroCta1,
-      cta2: area.heroCta2,
+      cta2: area.heroCta2
+        ? { ...area.heroCta2, href: "/projects/archive?program=CEDP" }
+        : { href: "/projects/archive?program=CEDP", label: "Explore projects" },
       cta3: area.heroCta3,
       tone: area.tone,
       imageUrl: area.heroImageUrl,
@@ -104,39 +105,35 @@ export default async function CedpAreaPage({ params }: { params: Promise<{ slug:
       </SplitSection>
 
       {/* 3. Projects — white */}
-      <Section>
-        <SectionHeader
+      {areaProjects.length > 0 ? (
+        <CardsCarousel
           eyebrow="Projects"
           title="Community-led projects in this area"
           intro="Each project is co-designed with communities and tracks real, verifiable outcomes."
+          items={areaProjects.map((project, index) => ({
+            title: project.title,
+            excerpt: project.summary,
+            href: project.href,
+            ctaLabel: project.customCtaLabel || "Read more about the project",
+            kicker: project.theme,
+            tone: (["forest", "water", "earth"] as const)[index % 3],
+            imageUrl: project.imageUrl ?? undefined,
+            imageAlt: project.imageAlt ?? project.title,
+          }))}
         />
-
-        {areaProjects.length > 0 ? (
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {areaProjects.map((p, i) => (
-              <li key={p.slug} className="group h-full">
-                <ContentCard
-                  title={p.title}
-                  excerpt={p.summary}
-                  href={p.href}
-                  ctaLabel={p.customCtaLabel || "Read more about the project"}
-                  kicker={p.theme}
-                  imageRatio="16/10"
-                  tone={(["forest", "water", "earth"] as const)[i % 3]}
-                  imageUrl={p.imageUrl}
-                  imageAlt={p.imageAlt}
-                  asLink={true}
-                />
-              </li>
-            ))}
-          </ul>
-        ) : (
+      ) : (
+        <Section>
+          <SectionHeader
+            eyebrow="Projects"
+            title="Community-led projects in this area"
+            intro="Each project is co-designed with communities and tracks real, verifiable outcomes."
+          />
           <p className="mt-10 text-[var(--muted)]">
             Projects for this area are managed in the CMS. Add them via the admin panel to
             appear here.
           </p>
-        )}
-      </Section>
+        </Section>
+      )}
 
       {/* 4. Impact — mint */}
       <CardGrid
@@ -145,7 +142,7 @@ export default async function CedpAreaPage({ params }: { params: Promise<{ slug:
         title="Verified outcomes from this area"
         intro="Evidence-backed results from community-led work — each reflecting the priorities communities set for themselves."
         items={impactItems}
-        more={{ href: "/impact", label: "See all impact" }}
+        more={{ href: "/impact/stories", label: "See all impact" }}
       />
 
       {/* 5. Get involved — white */}

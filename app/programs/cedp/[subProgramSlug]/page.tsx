@@ -1,10 +1,10 @@
 import { HeroSlider } from "@/components/site/HeroSlider";
 import { HeroSlide } from "@/lib/content";
-import { SplitSection, Prose, CardGrid, CTABand, FeatureGrid } from "@/components/site/blocks";
+import { SplitSection, Prose, CardGrid, CardsCarousel, CTABand, FeatureGrid } from "@/components/site/blocks";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { pageMeta } from "@/lib/seo";
-import { getSubPrograms, getActivitiesBySubProgram, getImpactStats, getImpactStories, getFeaturedProjects } from "@/lib/content";
+import { getSubPrograms, getActivitiesBySubProgram, getImpactStats, getImpactStories, getAllProjects } from "@/lib/content";
 import { subProgramContext } from "@/lib/landing-content";
 import { notFound } from "next/navigation";
 
@@ -70,6 +70,14 @@ const target2030: Record<string, string[]> = {
   ],
 };
 
+const fallbackProjectSlugsBySubProgram: Record<string, string[]> = {
+  "green-skills-renewable-energy": ["solar-powered-water-system-naluvule"],
+  "clean-cooking-health": ["carbon-credit-project"],
+  "water-sanitation-hygiene": ["water-spring-protection-naluvule", "solar-powered-water-system-naluvule"],
+  "green-livelihoods-economic-empowerment": ["coffee-farming-mobilization"],
+  "ecosystem-restoration-carbon-offsets": ["greening-kalagala"],
+};
+
 export default async function SubProgramPage({ params }: { params: Promise<{ subProgramSlug: string }> }) {
   const { subProgramSlug } = await params;
   const [allSubPrograms, activities, impactStats, impactStories, allProjects] = await Promise.all([
@@ -77,16 +85,26 @@ export default async function SubProgramPage({ params }: { params: Promise<{ sub
     getActivitiesBySubProgram(subProgramSlug),
     getImpactStats("CEDP", undefined), // will filter by subProgramId in real implementation
     getImpactStories(1),
-    getFeaturedProjects(),
+    getAllProjects(),
   ]);
 
   const subProgram = allSubPrograms.find((sp) => sp.slug === subProgramSlug);
   if (!subProgram) notFound();
 
-  // Filter projects for this sub-program (in real CMS, would use sub_program_ids)
-  const relatedProjects = allProjects.filter((p) =>
-    ["greening-kalagala", "water-spring-protection-naluvule", "coffee-farming-mobilization", "solar-powered-water-system-naluvule", "carbon-credit-project"].includes(p.slug)
-  ).slice(0, 3);
+  const linkedProjects = allProjects.filter((project) => project.sub_program_ids?.includes(subProgram.id));
+  const relatedProjects = linkedProjects.length > 0
+    ? linkedProjects
+    : allProjects.filter((project) => (fallbackProjectSlugsBySubProgram[subProgramSlug] ?? []).includes(project.slug));
+  const relatedProjectCards = relatedProjects.map((project, index) => ({
+    title: project.title,
+    excerpt: project.excerpt || [project.theme, project.location].filter(Boolean).join(" · "),
+    href: `/projects/${project.slug}`,
+    ctaLabel: "View project",
+    kicker: project.theme,
+    tone: (["forest", "water", "earth"] as const)[index % 3],
+    imageUrl: project.featured_image_url ?? undefined,
+    imageAlt: project.featured_image_alt ?? project.title,
+  }));
 
   const cta = subProgramCTAs[subProgramSlug] || { label: "Support this program", href: "/donate" };
   const goal = strategicGoals[subProgram.strategic_goal] || `Strategic Goal ${subProgram.strategic_goal}`;
@@ -104,6 +122,7 @@ export default async function SubProgramPage({ params }: { params: Promise<{ sub
           tone: "forest",
           imageUrl: subProgram.hero_image_url,
           cta: cta,
+          cta2: { href: "/projects/archive?program=CEDP", label: "Explore projects" },
         },
       ]} />
 
@@ -156,7 +175,7 @@ export default async function SubProgramPage({ params }: { params: Promise<{ sub
               <Eyebrow>Responsible evidence</Eyebrow>
               <h2 className="mt-4 text-2xl">What FOSCOD will not overclaim</h2>
               <p className="mt-3 leading-relaxed text-[var(--ink-soft)]">{context.evidenceNote}</p>
-              <a href="/impact" className="mt-5 inline-flex text-sm font-medium text-[var(--accent-700)] hover:underline">See verified impact →</a>
+              <a href="/impact/stories" className="mt-5 inline-flex text-sm font-medium text-[var(--accent-700)] hover:underline">See verified impact →</a>
             </div>
           </div>
         </section>
@@ -309,34 +328,17 @@ export default async function SubProgramPage({ params }: { params: Promise<{ sub
           )}
 
           {/* Related Projects */}
-          {relatedProjects.length > 0 && (
-            <div className="mt-12">
-              <h3 className="text-xl font-semibold text-center">Related projects</h3>
-              <div className="mt-8 grid gap-6 md:grid-cols-3">
-                {relatedProjects.map((p, i) => (
-                  <a
-                    key={p.slug}
-                    href={p.href}
-                    className="group flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)]"
-                  >
-                    <PhotoSlot tone={["forest", "water", "earth"][i % 3] as "forest" | "water" | "earth"} ratio="16/9" tag={p.theme} caption={p.title} />
-                    <div className="flex flex-1 flex-col p-5">
-                      <p className="font-[family-name:var(--font-text)] text-[0.62rem] uppercase tracking-[0.14em] text-[var(--accent-700)]">
-                        {p.theme}
-                      </p>
-                      <h4 className="mt-2 text-lg leading-snug">{p.title}</h4>
-                      <p className="mt-2 flex-1 text-[0.9rem] leading-relaxed text-[var(--muted)]">{p.summary}</p>
-                      <span className="mt-4 inline-flex items-center gap-1.5 text-[0.9rem] font-medium text-[var(--accent-700)]">
-                        View project →
-                      </span>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       </section>
+
+      {relatedProjectCards.length > 0 && (
+        <CardsCarousel
+          eyebrow="Related projects"
+          title={`Projects connected to ${subProgram.name}`}
+          intro="Explore the community-led projects linked to this area of work."
+          items={relatedProjectCards}
+        />
+      )}
 
       <CTABand
         title={`Support ${subProgram.name}`}
@@ -344,7 +346,7 @@ export default async function SubProgramPage({ params }: { params: Promise<{ sub
         actions={[
           { href: cta.href, label: cta.label },
           { href: "/partners", label: "Partner on this program", variant: "secondary" },
-          { href: "/impact", label: "See all impact", variant: "ghost" },
+          { href: "/impact/stories", label: "See all impact", variant: "ghost" },
         ]}
         tightBottom
       />
