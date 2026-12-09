@@ -53,6 +53,7 @@ export default async function OpportunityDetailPage({
 
   const backHref = "/opportunities";
   const isVolunteer = o.type === "volunteer";
+  const applyHref = `/programs/global-learning-exchange/apply?pathway=${isVolunteer ? "volunteer" : "internship"}&program=individual`;
   const reqHeading = isVolunteer ? "Volunteer Requirements" : "Intern Requirements";
   const whyHeading = isVolunteer ? "Why choose this volunteer program?" : "Why choose this internship?";
   const galleryCount = o.gallery.length || 6;
@@ -61,7 +62,7 @@ export default async function OpportunityDetailPage({
     eyebrow: o.category,
     title: o.title,
     intro: o.excerpt,
-    cta: { href: `/apply?opportunity=${o.slug}`, label: "Apply for this opportunity" },
+    cta: { href: applyHref, label: "Apply for this opportunity" },
     tone: "water",
     imageUrl: o.featured_image_url ?? undefined,
   }];
@@ -222,7 +223,7 @@ export default async function OpportunityDetailPage({
               </div>
               <div className="mt-6 text-center">
                 <Link
-                  href={`/apply?opportunity=${o.slug}`}
+                  href={applyHref}
                   className="inline-flex items-center justify-center rounded-[var(--radius-full)] bg-[var(--accent-600)] px-7 py-3 font-medium text-white transition-colors hover:bg-[var(--accent-700)]"
                 >
                   Apply or enquire
@@ -249,7 +250,7 @@ export default async function OpportunityDetailPage({
       <section className="py-12 md:py-16">
         <div className="container-page flex flex-col items-center gap-4 text-center">
           <Link
-            href={`/apply?opportunity=${o.slug}`}
+            href={applyHref}
             className="inline-flex items-center justify-center rounded-[var(--radius-full)] bg-[var(--accent-600)] px-8 py-3.5 text-base font-medium text-white transition-colors hover:bg-[var(--accent-700)]"
           >
             Apply or enquire

@@ -13,7 +13,7 @@ export function OpportunityHero({
   eyebrow = "Global Learning Exchange Program",
   title = "Find your opportunity",
   intro = "One directory for internships, volunteering, group placements, service-learning trips and study tours — hosted by FOSCOD's community program (CEDP) and local partner organizations across Uganda.",
-  primaryCta = { href: "/apply", label: "Express interest" },
+  primaryCta = { href: "/programs/global-learning-exchange/apply?programGuidance=true", label: "Express interest" },
   secondaryCta = { href: "#opportunities", label: "Browse opportunities" },
   imageUrl,
   imageAlt,

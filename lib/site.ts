@@ -54,7 +54,7 @@ export const primaryNav: NavItem[] = [
     ],
   },
   { label: "Opportunities", href: "/opportunities" },
-  { label: "Apply", href: "/apply" },
+  { label: "Apply", href: "/programs/global-learning-exchange/apply" },
   { label: "Impact", href: "/impact" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
@@ -75,7 +75,7 @@ export const footerNav: { heading: string; links: NavChild[] }[] = [
     heading: "Take part",
     links: [
       { label: "Explore opportunities", href: "/opportunities" },
-      { label: "Plan your experience / Apply", href: "/apply" },
+      { label: "Plan your experience / Apply", href: "/programs/global-learning-exchange/apply" },
       { label: "Fees & practical information", href: "/programs/program-fees" },
       { label: "Partner with us", href: "/partners" },
       { label: "Support community work", href: "/donate" },

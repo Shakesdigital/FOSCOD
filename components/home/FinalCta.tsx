@@ -22,7 +22,7 @@ export function FinalCta() {
           your inquiry and respond using the details you provide.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Button href="/programs/global-learning-exchange" variant="primary" size="lg">
+          <Button href="/programs/global-learning-exchange/apply" variant="primary" size="lg">
             Volunteer or Intern
           </Button>
           <Button href="/programs/program-fees" variant="secondary" size="lg">

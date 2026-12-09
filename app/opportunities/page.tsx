@@ -93,7 +93,7 @@ export default async function OpportunitiesPage({
             title="Nothing fits yet?"
             body="Openings are listed only when a host, supervisor and role details are confirmed. Submitting an application or enquiry starts a matching process — it does not guarantee acceptance or a particular host organization."
             actions={[
-              { href: "/apply", label: "Express general interest" },
+              { href: "/programs/global-learning-exchange/apply?programGuidance=true", label: "Express general interest" },
               { href: "/partners", label: "Partner or host an opportunity", variant: "ghost" },
             ]}
             tightBottom
