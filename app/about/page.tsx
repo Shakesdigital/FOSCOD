@@ -9,14 +9,14 @@ import { getHeroSlides, getAboutContent } from "@/lib/content";
 
 const mediaBase = "https://nopmxahfiyosfusjbfya.supabase.co/storage/v1/object/public/foscod-media/media/landing-2026-10-30";
 
-const valuePresentation: Record<string, { icon: CommunityIconName; imageUrl: string; imageAlt: string }> = {
-  "Integrated & Holistic Development": { icon: "enterprise", imageUrl: `${mediaBase}/2677-60939ff58fe5.webp`, imageAlt: "Participants and community members sharing an outdoor discussion" },
-  "Equity & Inclusion": { icon: "health", imageUrl: `${mediaBase}/2465-56bee50dc416.webp`, imageAlt: "Community members taking part in a group activity" },
-  "Community Ownership & Leadership": { icon: "volunteer", imageUrl: `${mediaBase}/9-59f910d8bf4f.webp`, imageAlt: "Community members gathered at an energy forum" },
-  "Sustainability & Innovation": { icon: "environment", imageUrl: `${mediaBase}/2519-46a3afb7eb12.webp`, imageAlt: "Solar energy control equipment at a community hub" },
-  "Collaboration & Shared Learning": { icon: "partner", imageUrl: `${mediaBase}/2608-ee8dd3f0f751.webp`, imageAlt: "A group discussion in the FOSCOD office" },
-  "Transparency & Accountability": { icon: "research", imageUrl: `${mediaBase}/2456-736d9e93c4d9.webp`, imageAlt: "A community learning session documented outdoors" },
-  "Empowerment Through Learning": { icon: "education", imageUrl: `${mediaBase}/2018-184710686b48.webp`, imageAlt: "Participants presenting in a learning session" },
+const valueIcons: Record<string, CommunityIconName> = {
+  "Integrated & Holistic Development": "enterprise",
+  "Equity & Inclusion": "health",
+  "Community Ownership & Leadership": "volunteer",
+  "Sustainability & Innovation": "environment",
+  "Collaboration & Shared Learning": "partner",
+  "Transparency & Accountability": "research",
+  "Empowerment Through Learning": "education",
 };
 
 export const metadata = pageMeta(
@@ -107,18 +107,10 @@ export default async function AboutPage() {
                   key={v.title}
                   className={`rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-6 ${i === about.values.length - 1 ? "md:col-start-2 md:col-span-2 lg:col-start-2 lg:col-span-1 justify-self-center" : ""}`}
                 >
-                  <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--surface-2)] text-[var(--accent-700)]">
-                    <CommunityIcon name={valuePresentation[v.title]?.icon ?? "enterprise"} className="h-5 w-5" />
+                  <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-[var(--surface-2)] text-[var(--accent-700)]">
+                    <CommunityIcon name={valueIcons[v.title] ?? "enterprise"} className="h-9 w-9" />
                   </div>
                   <h4 className="text-lg font-semibold">{v.title}</h4>
-                  {(v.image_url || valuePresentation[v.title]) && (
-                    <img
-                      src={v.image_url ?? valuePresentation[v.title]?.imageUrl}
-                      alt={v.image_alt ?? valuePresentation[v.title]?.imageAlt ?? v.title}
-                      className="mt-3 h-32 w-full rounded-[var(--radius-lg)] object-cover"
-                      loading="lazy"
-                    />
-                  )}
                   <p className="mt-3 text-[0.95rem] leading-relaxed text-[var(--ink-soft)]">{v.body}</p>
                   <p className="mt-4 font-[family-name:var(--font-text)] text-[0.65rem] uppercase tracking-[0.12em] text-[var(--accent-700)]">
                     Benchmark: {v.benchmark}
