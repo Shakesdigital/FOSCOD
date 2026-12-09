@@ -191,7 +191,7 @@ export default async function CedpPage() {
           actions={[
             { href: "/partners", label: "Partner with us" },
             { href: "/donate", label: "Donate to a project", variant: "secondary" },
-            { href: "/opportunities", label: "Explore projects", variant: "ghost" },
+            { href: "/opportunities", label: "Explore projects", variant: "ghost", native: true },
           ]}
           tightBottom
         />

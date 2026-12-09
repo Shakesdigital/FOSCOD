@@ -340,7 +340,7 @@ export function CTABand({
   title: string;
   eyebrow?: string;
   body?: string;
-  actions: { href: string; label: string; variant?: "primary" | "secondary" | "ghost" }[];
+  actions: { href: string; label: string; variant?: "primary" | "secondary" | "ghost"; native?: boolean }[];
   tightBottom?: boolean;
   /** full Tailwind background class for the wrapping band */
   bg?: string;
@@ -366,11 +366,17 @@ export function CTABand({
           </p>
         )}
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          {actions.map((a) => (
-            <Button key={a.href} href={a.href} variant={a.variant ?? "primary"} size="lg">
-              {a.label}
-            </Button>
-          ))}
+          {actions.map((a) =>
+            a.native ? (
+              <NativeButton key={a.href} href={a.href} variant={a.variant ?? "primary"} size="lg">
+                {a.label}
+              </NativeButton>
+            ) : (
+              <Button key={a.href} href={a.href} variant={a.variant ?? "primary"} size="lg">
+                {a.label}
+              </Button>
+            )
+          )}
         </div>
       </div>
     </section>
