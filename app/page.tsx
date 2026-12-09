@@ -24,7 +24,7 @@ export default async function HomePage() {
       <HeroSlider slides={heroSlides} />
 
       {/* 2. Who we are — one short editorial strip linking to About */}
-      <TalkingAboutUs content={talkingAboutUsData} />
+      <TalkingAboutUs content={talkingAboutUsData} imageUrl={heroSlides[0]?.imageUrl} imageAlt={heroSlides[0]?.imageAlt} />
 
       {/* 3. Our programs — the two pillars */}
       <ProgramsSection

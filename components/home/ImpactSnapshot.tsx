@@ -6,8 +6,7 @@ export function ImpactSnapshot({ metrics }: { metrics: ImpactMetric[] }) {
   return (
     <section className="bg-[var(--surface-2)] text-[var(--ink)]">
       <div className="container-page py-10 md:py-14">
-        <div className="flex flex-wrap items-center justify-center gap-6">
-          <div className="mx-auto max-w-xl text-center">
+        <div className="mx-auto max-w-xl text-center">
             <span className="eyebrow text-[var(--accent-700)] [&::before]:bg-[var(--accent-500)]">
               Field report · impact
             </span>
@@ -18,10 +17,6 @@ export function ImpactSnapshot({ metrics }: { metrics: ImpactMetric[] }) {
               We publish verified numbers only. Metrics still being confirmed
               show as drafts until our team validates them in the field.
             </p>
-          </div>
-          <Button href="/impact" variant="primary" size="md">
-            See the impact dashboard
-          </Button>
         </div>
 
         <dl className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-4">
@@ -48,6 +43,11 @@ export function ImpactSnapshot({ metrics }: { metrics: ImpactMetric[] }) {
             </div>
           ))}
         </dl>
+        <div className="mt-8 flex justify-center">
+          <Button href="/impact" variant="primary" size="md">
+            See All Impact
+          </Button>
+        </div>
       </div>
     </section>
   );

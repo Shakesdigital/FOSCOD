@@ -17,6 +17,7 @@ export type HeroSlide = {
   cta3?: { href: string; label: string };
   tone: "earth" | "water" | "forest";
   imageUrl?: string;
+  imageAlt?: string;
 };
 
 export type ProgramCard = {
@@ -870,8 +871,8 @@ const heroSlides: Record<string, HeroSlide[]> = {
       title: "Communities leading environmental innovation and clean energy adoption",
       intro: "FOSCOD empowers underserved communities through ethical, sustainable development and global knowledge exchange.",
       cta: { href: "/partners", label: "Partner with us" },
-      cta2: { href: "/programs/global-learning-exchange", label: "Volunteer or Intern" },
-      cta3: { href: "/donate", label: "Donate to a project" },
+      cta2: { href: "/programs/global-learning-exchange/apply", label: "Volunteer or Intern" },
+      cta3: { href: "/donate", label: "Donate to a Project" },
       tone: "earth",
     },
   ],
@@ -1240,7 +1241,7 @@ export async function getHeroSlides(pageSlug: string): Promise<HeroSlide[]> {
     const supabase = await createClient();
     const { data } = (await supabase
       ?.from("hero_slides")
-      .select("eyebrow,title,intro,cta_label,cta_href,cta2_label,cta2_href,cta3_label,cta3_href,tone,image_url")
+      .select("eyebrow,title,intro,cta_label,cta_href,cta2_label,cta2_href,cta3_label,cta3_href,tone,image_url,image_alt")
       .eq("page_slug", pageSlug)
       .eq("visible", true)
       .order("order_column", { ascending: true })) ?? { data: null };
@@ -1254,6 +1255,7 @@ export async function getHeroSlides(pageSlug: string): Promise<HeroSlide[]> {
         cta3: s.cta3_href && s.cta3_label ? { href: s.cta3_href, label: s.cta3_label } : undefined,
         tone: (s.tone as HeroSlide["tone"]) ?? "forest",
         imageUrl: s.image_url ?? undefined,
+        imageAlt: s.image_alt ?? undefined,
       }));
     }
   }

@@ -2,9 +2,22 @@ import { HeroSlider } from "@/components/site/HeroSlider";
 import { Prose, TeamPreview, CTABand } from "@/components/site/blocks";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
+import { CommunityIcon, type CommunityIconName } from "@/components/ui/CommunityIcon";
 import { PartnerLogos } from "@/components/home/PartnerLogos";
 import { pageMeta } from "@/lib/seo";
 import { getHeroSlides, getAboutContent } from "@/lib/content";
+
+const mediaBase = "https://nopmxahfiyosfusjbfya.supabase.co/storage/v1/object/public/foscod-media/media/landing-2026-10-30";
+
+const valuePresentation: Record<string, { icon: CommunityIconName; imageUrl: string; imageAlt: string }> = {
+  "Integrated & Holistic Development": { icon: "enterprise", imageUrl: `${mediaBase}/2677-60939ff58fe5.webp`, imageAlt: "Participants and community members sharing an outdoor discussion" },
+  "Equity & Inclusion": { icon: "health", imageUrl: `${mediaBase}/2465-56bee50dc416.webp`, imageAlt: "Community members taking part in a group activity" },
+  "Community Ownership & Leadership": { icon: "volunteer", imageUrl: `${mediaBase}/9-59f910d8bf4f.webp`, imageAlt: "Community members gathered at an energy forum" },
+  "Sustainability & Innovation": { icon: "environment", imageUrl: `${mediaBase}/2519-46a3afb7eb12.webp`, imageAlt: "Solar energy control equipment at a community hub" },
+  "Collaboration & Shared Learning": { icon: "partner", imageUrl: `${mediaBase}/2608-ee8dd3f0f751.webp`, imageAlt: "A group discussion in the FOSCOD office" },
+  "Transparency & Accountability": { icon: "research", imageUrl: `${mediaBase}/2456-736d9e93c4d9.webp`, imageAlt: "A community learning session documented outdoors" },
+  "Empowerment Through Learning": { icon: "education", imageUrl: `${mediaBase}/2018-184710686b48.webp`, imageAlt: "Participants presenting in a learning session" },
+};
 
 export const metadata = pageMeta(
   "About Us",
@@ -66,8 +79,11 @@ export default async function AboutPage() {
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {[about.mission, about.vision].map((item) => (
+            {[about.mission, about.vision].map((item, index) => (
               <div key={item.title} className="rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--surface)] p-8">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--surface-2)] text-[var(--accent-700)]">
+                  <CommunityIcon name={index === 0 ? "energy" : "environment"} className="h-6 w-6" />
+                </div>
                 <h3 className="text-xl font-semibold text-[var(--ink)]">{item.title}</h3>
                 {item.image_url && (
                   <img
@@ -91,11 +107,14 @@ export default async function AboutPage() {
                   key={v.title}
                   className={`rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--surface)] p-6 ${i === about.values.length - 1 ? "md:col-start-2 md:col-span-2 lg:col-start-2 lg:col-span-1 justify-self-center" : ""}`}
                 >
+                  <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--surface-2)] text-[var(--accent-700)]">
+                    <CommunityIcon name={valuePresentation[v.title]?.icon ?? "enterprise"} className="h-5 w-5" />
+                  </div>
                   <h4 className="text-lg font-semibold">{v.title}</h4>
-                  {v.image_url && (
+                  {(v.image_url || valuePresentation[v.title]) && (
                     <img
-                      src={v.image_url}
-                      alt={v.image_alt ?? v.title}
+                      src={v.image_url ?? valuePresentation[v.title]?.imageUrl}
+                      alt={v.image_alt ?? valuePresentation[v.title]?.imageAlt ?? v.title}
                       className="mt-3 h-32 w-full rounded-[var(--radius-lg)] object-cover"
                       loading="lazy"
                     />
@@ -131,6 +150,8 @@ export default async function AboutPage() {
                   href: about.leadership.board.href,
                   cta: about.leadership.board.cta,
                   tone: "earth",
+                  imageUrl: `${mediaBase}/187-8dda3c8f32aa.webp`,
+                  imageAlt: "FOSCOD colleagues discussing plans around a meeting table",
                 },
                 {
                   label: "Team",
@@ -138,6 +159,8 @@ export default async function AboutPage() {
                   href: about.leadership.team.href,
                   cta: about.leadership.team.cta,
                   tone: "forest",
+                  imageUrl: `${mediaBase}/2608-ee8dd3f0f751.webp`,
+                  imageAlt: "A group discussion in the FOSCOD office",
                 },
               ]}
             />

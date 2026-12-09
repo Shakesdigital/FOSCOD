@@ -7,7 +7,7 @@ import type { InvolvementCard } from "@/lib/content";
  *  so incoming cards are reduced to exactly these three, icon-based, no image. */
 const canonicalCards: { match: RegExp; icon: string }[] = [
   { match: /^volunteer/i, icon: "volunteer" },
-  { match: /^intern/i, icon: "volunteer" },
+  { match: /^intern/i, icon: "intern" },
   { match: /^partner/i, icon: "partner" },
   { match: /^donate/i, icon: "donate" },
 ];
