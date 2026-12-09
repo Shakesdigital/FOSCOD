@@ -46,6 +46,12 @@ export function resolveOpportunityCtaHref(
   label?: string | null
 ): string | undefined {
   if (!href) return href;
+  // These GLE program detail pages are the intended destinations for their
+  // matching volunteer and internship CTAs, even though their labels mention opportunities.
+  if (
+    href.startsWith("/programs/global-learning-exchange/volunteer") ||
+    href.startsWith("/programs/global-learning-exchange/internship")
+  ) return href;
   // Keep explicit opportunity-directory links (including pre-set filters such
   // as /opportunities?type=internship) exactly as authored.
   if (href.startsWith(OPPORTUNITIES_HREF)) return href;

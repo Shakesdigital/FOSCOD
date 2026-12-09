@@ -44,6 +44,8 @@ export interface ContentCardProps {
   video?: boolean;
   /** When true the card is a plain link (no wrapper). */
   asLink?: boolean;
+  /** Render the card link as a native anchor instead of client-side navigation. */
+  nativeLink?: boolean;
   /** Extra classes for the card root. */
   className?: string;
   /** Optional meta string rendered below the excerpt (e.g. date). */
@@ -66,6 +68,7 @@ export function ContentCard({
   imageRatio = "16/9",
   video = false,
   asLink = false,
+  nativeLink = false,
   className = "",
   meta,
   children,
@@ -154,10 +157,17 @@ export function ContentCard({
 
   if (asLink && resolvedHref) {
     return (
-      <Link href={resolvedHref} className={`${cardClasses} ${className}`}>
-        {showMedia && mediaEl}
-        {contentEl}
-      </Link>
+      nativeLink ? (
+        <a href={resolvedHref} className={`${cardClasses} ${className}`}>
+          {showMedia && mediaEl}
+          {contentEl}
+        </a>
+      ) : (
+        <Link href={resolvedHref} className={`${cardClasses} ${className}`}>
+          {showMedia && mediaEl}
+          {contentEl}
+        </Link>
+      )
     );
   }
 

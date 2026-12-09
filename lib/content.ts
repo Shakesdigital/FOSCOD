@@ -57,6 +57,7 @@ export type ProjectListItem = {
   title: string;
   theme: string;
   location: string;
+  community?: string | null;
   linked_program?: "CEDP" | "GLE" | "ORG" | null;
   featured_image_url?: string | null;
   featured_image_alt?: string | null;
@@ -289,9 +290,9 @@ const featuredProjects: FeaturedProject[] = [
 ];
 
 const projectsListFallback: ProjectListItem[] = [
-  { id: "p-greening-kalagala", slug: "greening-kalagala", title: "Greening Kalagala", theme: "Ecosystem Restoration", location: "Kalagala Parish, Buikwe District", linked_program: "CEDP" },
-  { id: "p-water-spring", slug: "water-spring-protection-naluvule", title: "Water Spring Protection in Naluvule Community", theme: "WASH", location: "Naluvule, Buikwe District", linked_program: "CEDP" },
-  { id: "p-solar-water", slug: "solar-powered-water-system-naluvule", title: "Solar-Powered Water System, Naluvule Village", theme: "Clean Energy & WASH", location: "Naluvule, Buikwe District", linked_program: "CEDP" },
+  { id: "p-greening-kalagala", slug: "greening-kalagala", title: "Greening Kalagala", theme: "Ecosystem Restoration", location: "Kalagala Parish, Buikwe District", community: "kalagala", linked_program: "CEDP" },
+  { id: "p-water-spring", slug: "water-spring-protection-naluvule", title: "Water Spring Protection in Naluvule Community", theme: "WASH", location: "Naluvule, Buikwe District", community: "naluvule", linked_program: "CEDP" },
+  { id: "p-solar-water", slug: "solar-powered-water-system-naluvule", title: "Solar-Powered Water System, Naluvule Village", theme: "Clean Energy & WASH", location: "Naluvule, Buikwe District", community: "naluvule", linked_program: "CEDP" },
   { id: "p-coffee-farming", slug: "coffee-farming-mobilization", title: "Coffee Farming Mobilization", theme: "Green Livelihoods", location: "Kalagala Parish, Buikwe District", linked_program: "CEDP" },
   { id: "p-carbon-credit", slug: "carbon-credit-project", title: "Carbon Credit Project", theme: "Clean Cooking & Ecosystem Restoration", location: "Kalagala Parish, Buikwe District", linked_program: "CEDP" },
 ];
@@ -524,7 +525,7 @@ export async function getAllProjects(): Promise<ProjectListItem[]> {
     const supabase = await createClient();
     const { data } = (await supabase
       ?.from("projects")
-      .select("id,slug,title,theme,location,linked_program,featured_image_url,featured_image_alt,excerpt,sub_program_ids")
+      .select("id,slug,title,theme,location,community,linked_program,featured_image_url,featured_image_alt,excerpt,sub_program_ids")
       .eq("status", "published")
       .order("order_column", { ascending: true })) ?? { data: null };
     if (data && data.length) {
@@ -534,6 +535,7 @@ export async function getAllProjects(): Promise<ProjectListItem[]> {
         title: p.title,
         theme: p.theme ?? "",
         location: p.location ?? "",
+        community: p.community ?? null,
         linked_program: p.linked_program ?? null,
         featured_image_url: p.featured_image_url ?? null,
         featured_image_alt: p.featured_image_alt ?? null,

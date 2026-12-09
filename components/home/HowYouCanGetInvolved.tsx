@@ -17,11 +17,22 @@ function normalizeCards(cards: InvolvementCard[]): InvolvementCard[] {
     .map(({ match, icon }): InvolvementCard | null => {
       const matches = cards.filter((c) => match.test(c.title));
       const card = matches.find((c) => c.icon && !c.imageUrl) ?? matches[0];
-      if (card) return { ...card, icon, imageUrl: undefined, imageAlt: undefined };
+      if (card) {
+        if (match.source === "^volunteer") {
+          return { ...card, href: "/programs/global-learning-exchange/volunteer", ctaLabel: "Explore volunteer opportunities", icon, imageUrl: undefined, imageAlt: undefined };
+        }
+        if (match.source === "^intern") {
+          return { ...card, href: "/programs/global-learning-exchange/internship", ctaLabel: "Explore internships", icon, imageUrl: undefined, imageAlt: undefined };
+        }
+        if (match.source === "^donate") {
+          return { ...card, ctaLabel: "Donate", icon, imageUrl: undefined, imageAlt: undefined };
+        }
+        return { ...card, icon, imageUrl: undefined, imageAlt: undefined };
+      }
       if (match.source === "^intern") return {
         title: "Intern",
         body: "Build practical experience through a supervised placement matched to a community-defined priority.",
-        href: "/opportunities?type=internship",
+        href: "/programs/global-learning-exchange/internship",
         ctaLabel: "Explore internships",
         icon,
       };
@@ -72,6 +83,7 @@ export function HowYouCanGetInvolved({
                 imageAlt={card.imageAlt}
                 icon={card.icon}
                 asLink={Boolean(card.href)}
+                nativeLink
               />
             </div>
           ))}
