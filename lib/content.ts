@@ -211,6 +211,11 @@ export type Story = {
   excerpt: string;
   date: string;
   href: string;
+  author?: string;
+  linked_program?: "CEDP" | "GLE" | "ORG" | null;
+  location?: string;
+  theme?: string;
+  publishedAt?: string;
   imageUrl?: string;
   imageAlt?: string;
 };
@@ -607,7 +612,7 @@ export async function getLatestStories(): Promise<Story[]> {
     const supabase = await createClient();
     const { data } = (await supabase
       ?.from("stories")
-      .select("slug,title,category,excerpt,published_at,featured_image_url,featured_image_alt")
+      .select("slug,title,category,author,excerpt,location,theme,linked_program,published_at,featured_image_url,featured_image_alt")
       .eq("status", "published")
       .not("category", "in", `(${SYSTEM_STORY_CATEGORIES.map((c) => `"${c}"`).join(",")})`)
       .order("published_at", { ascending: false })
@@ -617,8 +622,13 @@ export async function getLatestStories(): Promise<Story[]> {
         slug: s.slug,
         title: s.title,
         category: s.category ?? "News",
+        author: s.author ?? undefined,
+        linked_program: s.linked_program ?? null,
+        location: s.location ?? undefined,
+        theme: s.theme ?? undefined,
         excerpt: s.excerpt ?? "",
         date: s.published_at ? new Date(s.published_at).getFullYear().toString() : "",
+        publishedAt: s.published_at ?? undefined,
         href: `/stories/${s.slug}`,
         imageUrl: s.featured_image_url ?? undefined,
         imageAlt: s.featured_image_alt ?? undefined,
@@ -633,7 +643,7 @@ export async function getStory(slug: string): Promise<(Story & { body?: string }
     const supabase = await createClient();
     const { data } = (await supabase
       ?.from("stories")
-      .select("slug,title,category,excerpt,body,published_at,featured_image_url,featured_image_alt")
+      .select("slug,title,category,author,excerpt,location,theme,linked_program,body,published_at,featured_image_url,featured_image_alt")
       .eq("slug", slug)
       .eq("status", "published")
       .maybeSingle()) ?? { data: null };
@@ -642,8 +652,13 @@ export async function getStory(slug: string): Promise<(Story & { body?: string }
         slug: data.slug,
         title: data.title,
         category: data.category ?? "News",
+        author: data.author ?? undefined,
+        linked_program: data.linked_program ?? null,
+        location: data.location ?? undefined,
+        theme: data.theme ?? undefined,
         excerpt: data.excerpt ?? "",
         date: data.published_at ? new Date(data.published_at).getFullYear().toString() : "",
+        publishedAt: data.published_at ?? undefined,
         href: `/stories/${data.slug}`,
         body: data.body ?? undefined,
         imageUrl: data.featured_image_url ?? undefined,

@@ -56,6 +56,7 @@ export const primaryNav: NavItem[] = [
   { label: "Opportunities", href: "/opportunities" },
   { label: "Apply", href: "/programs/global-learning-exchange/apply" },
   { label: "Impact", href: "/impact" },
+  { label: "Blog", href: "/stories" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
 ];

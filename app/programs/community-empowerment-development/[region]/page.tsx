@@ -3,6 +3,7 @@ import { HeroSlider } from "@/components/site/HeroSlider";
 import { Prose, SplitSection } from "@/components/site/blocks";
 import { HowYouCanGetInvolved } from "@/components/home/HowYouCanGetInvolved";
 import { Section, SectionHeader } from "@/components/site/Section";
+import { StoryCarousel } from "@/components/site/StoryCarousel";
 import { ContentCard } from "@/components/ui/ContentCard";
 import { getBuikweCommunity, buikweCommunities } from "@/lib/cedp-communities";
 import {
@@ -151,9 +152,12 @@ export default async function CedpRegionPage({ params }: { params: Promise<{ reg
               align="center"
             />
           </div>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {buikweCommunities.map((community) => (
-              <li key={community.slug} className="h-full">
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+            {buikweCommunities.map((community, index) => (
+              <li
+                key={community.slug}
+                className={`h-full lg:col-span-2 ${index === 3 ? "lg:col-start-2" : index === 4 ? "lg:col-start-4" : ""}`}
+              >
                 <ContentCard
                   title={community.name}
                   excerpt={community.intro}
@@ -171,40 +175,25 @@ export default async function CedpRegionPage({ params }: { params: Promise<{ reg
         </Section>
       )}
 
-      <Section surface={slug === "buikwe"}>
-        <SectionHeader
-          eyebrow="Impact"
-          title={`Stories from ${region.name}`}
-          intro={`Read the existing ${region.name} stories and impact evidence from FOSCOD's ${region.impactType === "gle" ? "Global Learning and Education" : "Community Empowerment and Development"} work.`}
-        />
-        {impactCards.length > 0 ? (
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {impactCards.map((card) => (
-              <li key={card.title} className="h-full">
-                <ContentCard
-                  title={card.title}
-                  excerpt={card.excerpt || card.verifiedOutcome}
-                  href={card.href}
-                  ctaLabel={card.ctaLabel || "Read the impact story"}
-                  imageUrl={card.imageUrl}
-                  imageAlt={card.imageAlt || card.title}
-                  tone={card.tone || "forest"}
-                  kicker={card.verifiedOutcome}
-                  asLink={Boolean(card.href)}
-                  nativeLink={Boolean(card.href)}
-                />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-8 text-center text-[var(--muted)]">Impact stories are being prepared for this area.</p>
-        )}
-        <p className="mt-8 text-center">
-          <a className="font-medium text-[var(--accent-700)] hover:underline" href="/impact/stories">
-            {region.impactCta} →
-          </a>
-        </p>
-      </Section>
+      <StoryCarousel
+        eyebrow="Impact"
+        title={`Stories from ${region.name}`}
+        intro={`Read the existing ${region.name} stories and impact evidence from FOSCOD's ${region.impactType === "gle" ? "Global Learning and Education" : "Community Empowerment and Development"} work.`}
+        items={impactCards.map((card) => ({
+              title: card.title,
+              excerpt: card.excerpt || card.verifiedOutcome || "",
+              href: card.href,
+              ctaLabel: card.ctaLabel || "Read the impact story",
+              imageUrl: card.imageUrl,
+              imageAlt: card.imageAlt || card.title,
+              tone: card.tone || "forest",
+              kicker: card.verifiedOutcome,
+        }))}
+        cta={{ href: "/impact/stories", label: region.impactCta }}
+        surface={slug === "buikwe"}
+        maxCardsPerView={3}
+        interval={6500}
+      />
 
       <HowYouCanGetInvolved
         cards={cards}

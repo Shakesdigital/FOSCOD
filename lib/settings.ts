@@ -17,7 +17,15 @@ const BRANDING_TO_VAR: Record<string, string> = {
  */
 export async function getPrimaryNav() {
   const { primaryNav } = await import("@/lib/site");
-  if (!isSupabaseConfigured()) return primaryNav;
+  const ensureBlog = (items: typeof primaryNav) => {
+    if (items.some((item) => item.href === "/stories" || item.label.toLowerCase() === "blog")) return items;
+    const contactIndex = items.findIndex((item) => item.href === "/contact" || item.label.toLowerCase().includes("contact"));
+    const blog = { label: "Blog", href: "/stories" };
+    return contactIndex < 0
+      ? [...items, blog]
+      : [...items.slice(0, contactIndex), blog, ...items.slice(contactIndex)];
+  };
+  if (!isSupabaseConfigured()) return ensureBlog(primaryNav);
   const supabase = await createClient();
   const { data } = (await supabase
     ?.from("settings")
@@ -28,11 +36,11 @@ export async function getPrimaryNav() {
   // value may come back as a JSON string or as a parsed array (jsonb column)
   let parsed: unknown = raw;
   if (typeof raw === "string") {
-    if (!raw.trim().startsWith("[")) return primaryNav;
+    if (!raw.trim().startsWith("[")) return ensureBlog(primaryNav);
     try {
       parsed = JSON.parse(raw);
     } catch {
-      return primaryNav; // malformed JSON in settings — keep the code default
+      return ensureBlog(primaryNav); // malformed JSON in settings — keep the code default
     }
   }
   if (
@@ -42,9 +50,9 @@ export async function getPrimaryNav() {
       typeof item?.label === "string" && typeof item?.href === "string"
     )
   ) {
-    return parsed as typeof primaryNav;
+    return ensureBlog(parsed as typeof primaryNav);
   }
-  return primaryNav;
+  return ensureBlog(primaryNav);
 }
 
 /**

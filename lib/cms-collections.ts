@@ -351,6 +351,12 @@ export const cmsCollections: CmsCollection[] = [
         { label: "Impact Stories → Water", value: "impact_stories_water" },
         { label: "Impact Stories → Livelihoods", value: "impact_stories_livelihoods" },
       ] },
+      { name: "linked_program", label: "Program filter", type: "select", options: [
+        { label: "Not assigned", value: "" },
+        { label: "Community Empowerment and Development (CEDP)", value: "CEDP" },
+        { label: "Global Learning Exchange (GLE)", value: "GLE" },
+        { label: "Organization-wide", value: "ORG" },
+      ] },
       { name: "author", label: "Author" },
       { name: "excerpt", label: "Short summary", type: "textarea", help: "One or two lines shown in the story grid and SEO preview." },
       { name: "body", label: "Full story body", type: "wysiwyg", help: "Rich-formatted article text rendered directly on the story page." },
