@@ -190,7 +190,7 @@ const volunteer: GleLandingContent = {
     { href: "#eligibility", label: "Who can volunteer" },
     { href: "#voices", label: "Alumni experiences" },
     { href: "#fees", label: "Program fees" },
-    { href: "#apply", label: "Apply" },
+    { href: "/programs/global-learning-exchange/apply?pathway=volunteer&program=individual", label: "Apply" },
   ],
   about: {
     eyebrow: "About the volunteer program",
@@ -383,7 +383,7 @@ const internship: GleLandingContent = {
     { href: "#eligibility", label: "Who can apply" },
     { href: "#voices", label: "Alumni experiences" },
     { href: "#fees", label: "Program fees" },
-    { href: "#apply", label: "Apply" },
+    { href: "/programs/global-learning-exchange/apply?pathway=internship&program=individual", label: "Apply" },
   ],
   about: {
     eyebrow: "About the internship program",
