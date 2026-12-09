@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/Button";
+import { Button, NativeButton } from "@/components/ui/Button";
 import type { HeroSlide } from "@/lib/content";
 import { resolveOpportunityCtaHref } from "@/lib/opportunity-cta";
 
@@ -18,9 +18,12 @@ const toneGradients: Record<string, string> = {
 export function HeroSlider({
   slides,
   interval = 6500,
+  nativeCta = false,
 }: {
   slides: HeroSlide[];
   interval?: number;
+  /** Use a plain anchor for CTAs that need reliable full-page navigation. */
+  nativeCta?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -127,9 +130,15 @@ export function HeroSlider({
                 {(slide.cta || slide.cta2) && (
                   <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                     {slide.cta && (
-                      <Button href={slide.cta.href} variant="primary" size="lg" tabIndex={active ? 0 : -1}>
-                        {slide.cta.label}
-                      </Button>
+                      nativeCta ? (
+                        <NativeButton href={slide.cta.href} variant="primary" size="lg" tabIndex={active ? 0 : -1}>
+                          {slide.cta.label}
+                        </NativeButton>
+                      ) : (
+                        <Button href={slide.cta.href} variant="primary" size="lg" tabIndex={active ? 0 : -1}>
+                          {slide.cta.label}
+                        </Button>
+                      )
                     )}
                     {slide.cta2 && (
                       <a

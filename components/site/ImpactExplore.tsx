@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/Button";
+import { NativeButton } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/site/Section";
 import { TestimonialCarousel } from "@/components/site/TestimonialCard";
 import { VideoSlider, type VideoSlide } from "@/components/site/VideoSlider";
@@ -48,7 +48,7 @@ export function ImpactExplore({
               <div className="mt-5 flex min-h-[460px] w-full flex-1 items-center">
                 <TestimonialCarousel items={testimonials} bare />
               </div>
-              {testimonialsCta && <div className="mt-auto pt-6"><Button href={testimonialsCta.href} size="md">{testimonialsCta.label}</Button></div>}
+              {testimonialsCta && <div className="mt-auto pt-6"><NativeButton href={testimonialsCta.href} size="md">{testimonialsCta.label}</NativeButton></div>}
             </div>
           )}
 
@@ -63,7 +63,7 @@ export function ImpactExplore({
               <div className="mt-5 flex min-h-[460px] w-full flex-1 items-center">
                 <VideoSlider items={videos} />
               </div>
-              {videosCta && <div className="mt-auto pt-6"><Button href={videosCta.href} variant="secondary" size="md">{videosCta.label}</Button></div>}
+              {videosCta && <div className="mt-auto pt-6"><NativeButton href={videosCta.href} variant="secondary" size="md">{videosCta.label}</NativeButton></div>}
             </div>
           )}
         </div>

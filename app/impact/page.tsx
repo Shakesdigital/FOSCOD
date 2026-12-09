@@ -80,7 +80,7 @@ export default async function ImpactPage() {
   return (
     <>
       {/* 1. Hero — unchanged */}
-      <HeroSlider slides={impactSlides} />
+      <HeroSlider slides={impactSlides} nativeCta />
 
       {/* 2. Introduction — centered heading, copy left, image right */}
       <IntroSection
@@ -104,7 +104,7 @@ export default async function ImpactPage() {
           title="Stories from community-led development"
           intro="Stories of change from across CEDP's sub-programs — each rooted in a community priority and backed by evidence and consent."
           items={cedpStories}
-          maxCardsPerView={1}
+          maxCardsPerView={3}
           cta={{
             href: "/impact/stories",
             label: "See all community empowerment and development stories",

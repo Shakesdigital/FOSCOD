@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/Button";
+import { NativeButton } from "@/components/ui/Button";
 import { ContentCard } from "@/components/ui/ContentCard";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import type { GridCard } from "@/components/site/blocks";
@@ -250,14 +250,14 @@ export function StoryCarousel({
 
         {cta && (
           <div className="mt-10 text-center">
-            <Button
+            <NativeButton
               href={cta.href}
               variant="secondary"
               size="md"
               className="max-w-full whitespace-normal text-center"
             >
               {cta.label}
-            </Button>
+            </NativeButton>
           </div>
         )}
       </div>

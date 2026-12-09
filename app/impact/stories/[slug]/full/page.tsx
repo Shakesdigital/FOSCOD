@@ -216,8 +216,8 @@ export default async function ImpactStoryFullPage({ params }: { params: Promise<
             title="Read more stories of change"
             body="Explore our full collection of impact stories, videos, and community experiences — all verified and consent-approved."
             actions={[
-              { href: "/impact/stories", label: "See all impacts" },
-              { href: "/donate", label: "Donate to a project", variant: "secondary" },
+              { href: "/impact/stories", label: "See all impacts", native: true },
+              { href: "/donate", label: "Donate to a project", variant: "secondary", native: true },
             ]}
             tightBottom
           />
