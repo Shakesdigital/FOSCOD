@@ -6,8 +6,6 @@ import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import type { Story } from "@/lib/content";
 
 type ProgramFilter = "ALL" | "CEDP" | "GLE";
-type Voice = { name: string; quote: string; program?: string; cohort?: string };
-
 function archiveKey(story: Story) {
   if (!story.publishedAt) return story.date || "";
   const date = new Date(story.publishedAt);
@@ -39,11 +37,9 @@ function SidebarSection({ title, children }: { title: string; children: ReactNod
 
 export function BlogArchive({
   stories,
-  voices,
   social,
 }: {
   stories: Story[];
-  voices: Voice[];
   social: Record<string, string>;
 }) {
   const [program, setProgram] = useState<ProgramFilter>("ALL");
@@ -81,22 +77,7 @@ export function BlogArchive({
     <section className="bg-[var(--surface-2)] py-10 md:py-14">
       <div className="container-page grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_320px]">
         <div>
-          <div className="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-strong)] pb-5">
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter blog by program">
-              {(["ALL", "CEDP", "GLE"] as ProgramFilter[]).map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={program === value}
-                  onClick={() => { setProgram(value); setPage(1); }}
-                  className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-700)] ${program === value ? "border-[var(--accent-700)] bg-[var(--accent-700)] text-white" : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink-soft)] hover:border-[var(--accent-700)] hover:text-[var(--accent-700)]"}`}
-                >
-                  {value === "ALL" ? "All stories" : value}
-                </button>
-              ))}
-            </div>
-            <p className="text-sm text-[var(--muted)]" aria-live="polite">{visibleStories.length} {visibleStories.length === 1 ? "story" : "stories"}</p>
-          </div>
+          <p className="mb-7 border-b border-[var(--border-strong)] pb-5 text-sm text-[var(--muted)]" aria-live="polite">{visibleStories.length} {visibleStories.length === 1 ? "story" : "stories"}</p>
 
           {pageStories.length ? (
             <ul className="grid items-stretch gap-6 sm:grid-cols-2 xl:grid-cols-3">
@@ -168,8 +149,6 @@ export function BlogArchive({
           <SidebarSection title="Recent posts">
             {stories.length ? <ul className="space-y-3">{stories.slice(0, 5).map((story) => <li key={story.slug}><Link href={story.href} className="text-sm leading-relaxed text-[var(--ink-soft)] hover:text-[var(--accent-700)]">{story.title}{displayDate(story) ? <span className="block text-xs text-[var(--muted)]">{displayDate(story)}</span> : null}</Link></li>)}</ul> : <p className="text-sm leading-relaxed text-[var(--muted)]">Recent posts will appear here when published.</p>}
           </SidebarSection>
-
-          {voices.length > 0 && <SidebarSection title="Recent community voices"><ul className="space-y-4">{voices.slice(0, 3).map((voice, index) => <li key={`${voice.name}-${index}`} className="text-sm leading-relaxed text-[var(--ink-soft)]"><p className="line-clamp-4">“{voice.quote}”</p><p className="mt-2 text-xs font-semibold text-[var(--muted)]">{voice.name}{voice.cohort ? ` · ${voice.cohort}` : ""}</p></li>)}</ul></SidebarSection>}
 
           <SidebarSection title="Archives">
             <label htmlFor="blog-archive" className="sr-only">Select a month</label>

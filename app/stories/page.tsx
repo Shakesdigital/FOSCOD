@@ -1,7 +1,7 @@
 import { CTABand } from "@/components/site/blocks";
 import { BlogArchive } from "@/components/site/BlogArchive";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { getLatestStories, getTestimonials } from "@/lib/content";
+import { getLatestStories } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -11,19 +11,16 @@ export const metadata = pageMeta(
 );
 
 export default async function BlogPage() {
-  const [stories, testimonials] = await Promise.all([
-    getLatestStories(),
-    getTestimonials(),
-  ]);
+  const stories = await getLatestStories();
 
   return (
     <>
-      <header className="bg-[var(--surface-2)] py-12 md:py-16">
+      <header className="bg-[var(--accent-700)] py-12 text-white md:py-16">
         <div className="container-page">
           <div className="max-w-3xl">
-            <Eyebrow>From the FOSCOD blog</Eyebrow>
-            <h1 className="mt-4 text-[clamp(2rem,4vw,3rem)]">Welcome to the FOSCOD community blog</h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--ink-soft)] md:text-lg">
+            <Eyebrow className="text-white/80">From the FOSCOD blog</Eyebrow>
+            <h1 className="mt-4 text-[clamp(2rem,4vw,3rem)] text-white">Welcome to the FOSCOD community blog</h1>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 md:text-lg">
               Read field updates, reflections, and practical lessons from our Community Empowerment and Development Program and Global Learning Exchange.
             </p>
           </div>
@@ -32,7 +29,6 @@ export default async function BlogPage() {
 
       <BlogArchive
         stories={stories}
-        voices={testimonials.map(({ name, quote, program, cohort }) => ({ name, quote, program, cohort }))}
         social={site.social}
       />
 
