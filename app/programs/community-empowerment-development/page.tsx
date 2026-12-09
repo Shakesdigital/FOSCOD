@@ -173,6 +173,7 @@ export default async function CedpPage() {
         intro="Verified outcomes from projects across clean energy, water, and livelihoods — each reflecting the priorities communities set for themselves."
         items={impactCarouselCards}
         cta={{ href: "/impact/stories", label: "Read more impact" }}
+        ctaNative
       />
 
       <HowYouCanGetInvolved

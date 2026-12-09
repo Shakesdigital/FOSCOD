@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
+import { Button, NativeButton } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { CommunityIcon, resolveCommunityIcon } from "@/components/ui/CommunityIcon";
@@ -562,6 +562,7 @@ export function CardGrid({
   intro,
   items,
   more,
+  moreNative = false,
   surface = false,
   bg,
   align = "center",
@@ -572,6 +573,7 @@ export function CardGrid({
   intro?: string;
   items: GridCard[];
   more?: { href: string; label: string };
+  moreNative?: boolean;
   surface?: boolean;
   /** full Tailwind background class — overrides surface */
   bg?: string;
@@ -615,9 +617,11 @@ export function CardGrid({
 
         {more && (
           <div className={`mt-10 ${align === "center" ? "text-center" : ""}`}>
-            <Button href={more.href} variant="secondary" size="md">
-              {more.label}
-            </Button>
+            {moreNative ? (
+              <NativeButton href={more.href} variant="secondary" size="md">{more.label}</NativeButton>
+            ) : (
+              <Button href={more.href} variant="secondary" size="md">{more.label}</Button>
+            )}
           </div>
         )}
       </div>

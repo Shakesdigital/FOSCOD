@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import type { AnchorHTMLAttributes, ComponentProps, ReactNode } from "react";
 import { resolveOpportunityCtaHref } from "@/lib/opportunity-cta";
 
 type Variant = "primary" | "secondary" | "outline" | "ghost" | "on-dark";
@@ -67,5 +67,31 @@ export function Button({
     <Link href={resolvedHref} className={buttonClasses(variant, size, className)} {...rest}>
       {children}
     </Link>
+  );
+}
+
+type NativeButtonProps = {
+  href: string;
+  variant?: Variant;
+  size?: Size;
+  className?: string;
+  children: ReactNode;
+} & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className" | "children">;
+
+/** A button-styled native anchor for destinations that must navigate without client-side routing. */
+export function NativeButton({
+  href,
+  variant = "primary",
+  size = "md",
+  className = "",
+  children,
+  ...rest
+}: NativeButtonProps) {
+  const resolvedHref =
+    resolveOpportunityCtaHref(href, typeof children === "string" ? children : undefined) ?? href;
+  return (
+    <a href={resolvedHref} className={buttonClasses(variant, size, className)} {...rest}>
+      {children}
+    </a>
   );
 }

@@ -124,7 +124,7 @@ export default async function SubProgramPage({ params }: { params: Promise<{ sub
           tone: "forest",
           imageUrl: subProgram.hero_image_url,
           cta: cta,
-          cta2: { href: "/projects/archive?program=CEDP", label: "Explore projects" },
+          cta2: { href: "/opportunities", label: "Explore projects" },
         },
       ]} />
 

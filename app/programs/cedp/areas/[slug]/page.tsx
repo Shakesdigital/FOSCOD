@@ -56,8 +56,8 @@ export default async function CedpAreaPage({ params }: { params: Promise<{ slug:
       intro: area.description,
       cta: area.heroCta1,
       cta2: area.heroCta2
-        ? { ...area.heroCta2, href: "/projects/archive?program=CEDP" }
-        : { href: "/projects/archive?program=CEDP", label: "Explore projects" },
+        ? { ...area.heroCta2, href: "/opportunities" }
+        : { href: "/opportunities", label: "Explore projects" },
       cta3: area.heroCta3,
       tone: area.tone,
       imageUrl: area.heroImageUrl,
@@ -143,6 +143,7 @@ export default async function CedpAreaPage({ params }: { params: Promise<{ slug:
         intro="Evidence-backed results from community-led work — each reflecting the priorities communities set for themselves."
         items={impactItems}
         more={{ href: "/impact/stories", label: "See all impact" }}
+        moreNative
       />
 
       {/* 5. Get involved — white */}

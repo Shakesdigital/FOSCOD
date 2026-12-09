@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/Button";
+import { Button, NativeButton } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import type { ProjectImpactCard } from "@/lib/content";
@@ -19,6 +19,7 @@ export function ImpactCarouselLoop({
   surface = false,
   interval = 7500,
   cta,
+  ctaNative = false,
 }: {
   items: ProjectImpactCard[];
   eyebrow?: string;
@@ -27,6 +28,7 @@ export function ImpactCarouselLoop({
   surface?: boolean;
   interval?: number;
   cta?: { href: string; label: string };
+  ctaNative?: boolean;
 }) {
   const count = items.length;
   const [index, setIndex] = useState(0);
@@ -170,9 +172,11 @@ export function ImpactCarouselLoop({
         </div>
         {cta && (
           <div className="mt-8 text-center">
-            <Button href={cta.href} variant="primary">
-              {cta.label}
-            </Button>
+            {ctaNative ? (
+              <NativeButton href={cta.href} variant="primary">{cta.label}</NativeButton>
+            ) : (
+              <Button href={cta.href} variant="primary">{cta.label}</Button>
+            )}
           </div>
         )}
       </div>
