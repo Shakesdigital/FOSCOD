@@ -79,7 +79,7 @@ export function HeroSlider({
         if (e.key === "ArrowRight") go(index + 1);
       }}
     >
-      <div className="relative min-h-[440px] md:min-h-[560px]">
+      <div className="relative min-h-[380px] md:min-h-[480px]">
         {slides.map((slide, i) => {
           const active = i === index;
           return (
@@ -113,22 +113,25 @@ export function HeroSlider({
                 aria-hidden
               />
 
-              <div className="container-page flex min-h-[440px] flex-col items-center justify-center py-20 text-center md:min-h-[560px] md:py-28">
+              <div className="container-page flex min-h-[380px] flex-col items-center justify-center py-16 text-center md:min-h-[480px] md:py-20">
                 {slide.eyebrow && (
                   <span className="font-[family-name:var(--font-text)] text-[0.7rem] uppercase tracking-[0.18em] text-white/85">
                     {slide.eyebrow}
                   </span>
                 )}
-                <h1 className="mt-4 max-w-3xl text-[clamp(2rem,5vw,3.4rem)] font-medium leading-[1.06] text-white [text-wrap:balance]">
+                <h1 className="mt-3 max-w-2xl text-[clamp(1.7rem,3.8vw,2.7rem)] font-medium leading-[1.08] text-white [text-wrap:balance]">
                   {slide.title}
                 </h1>
                 {slide.intro && (
-                  <p className="mt-5 max-w-2xl text-[1.05rem] leading-relaxed text-white/85">
+                  <p
+                    className="mt-3 max-w-xl text-[0.92rem] leading-relaxed text-white/85"
+                    style={{ display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: 2, overflow: "hidden" }}
+                  >
                     {slide.intro}
                   </p>
                 )}
                 {(slide.cta || slide.cta2) && (
-                  <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                     {slide.cta && (
                       nativeCta ? (
                         <NativeButton href={slide.cta.href} variant="primary" size="lg" tabIndex={active ? 0 : -1}>

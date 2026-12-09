@@ -39,13 +39,11 @@ export default async function OpportunitiesPage({
     ? initialType === "internship"
       ? {
           title: "Internship opportunities",
-          intro:
-            "Supervised internships with FOSCOD's community program (CEDP) and local partner organizations — structured as individual, group or global service trip formats. Each placement is matched to your learning objectives and a community-defined priority, with a named supervisor and agreed outputs.",
+          intro: "Build practical skills through a supported internship placement.",
         }
       : {
           title: "Volunteer opportunities",
-          intro:
-            "Volunteering placements with FOSCOD's community program (CEDP) and local partner organizations — structured as individual, group or global service trip formats. You contribute to community-defined priorities under local supervision, with orientation, guided reflection and cultural exchange.",
+          intro: "Support community priorities with local guidance.",
         }
     : undefined;
 

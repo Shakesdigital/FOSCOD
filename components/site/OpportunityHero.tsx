@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/Button";
 export function OpportunityHero({
   eyebrow = "Global Learning Exchange Program",
   title = "Find your opportunity",
-  intro = "One directory for internships, volunteering, group placements, service-learning trips and study tours — hosted by FOSCOD's community program (CEDP) and local partner organizations across Uganda.",
+  intro = "Browse community-led projects and supervised placements across Uganda.",
   primaryCta = { href: "/programs/global-learning-exchange/apply?programGuidance=true", label: "Express interest" },
   secondaryCta = { href: "#opportunities", label: "Browse opportunities" },
   imageUrl,
@@ -38,17 +38,17 @@ export function OpportunityHero({
         aria-hidden
       />
 
-      <div className="container-page grid items-center gap-10 py-16 md:grid-cols-[1.05fr_0.95fr] md:py-24">
+      <div className="container-page grid items-center gap-10 py-12 md:grid-cols-[1.05fr_0.95fr] md:py-[4.5rem]">
         {/* copy */}
         <div>
           <span className="inline-flex items-center gap-2 font-[family-name:var(--font-text)] text-[0.7rem] uppercase tracking-[0.18em] text-white/80">
             <span className="h-px w-6 bg-white/60" aria-hidden />
             {eyebrow}
           </span>
-          <h1 className="mt-4 max-w-xl text-[clamp(2.1rem,5vw,3.6rem)] font-medium leading-[1.05] text-white [text-wrap:balance]">
+          <h1 className="mt-4 max-w-xl text-[clamp(1.8rem,3.8vw,2.8rem)] font-medium leading-[1.08] text-white [text-wrap:balance]">
             {title}
           </h1>
-          <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-white/85">{intro}</p>
+          <p className="mt-4 max-w-xl text-[0.94rem] leading-relaxed text-white/85">{intro}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button href={primaryCta.href} variant="on-dark" size="lg">
